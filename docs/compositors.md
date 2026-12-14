@@ -1,13 +1,13 @@
 # Compositors
 
-Helium provides a unified `Compositor` trait and auto-detection for several
-Wayland compositors. You write code against the trait, and Helium figures
+Iridium provides a unified `Compositor` trait and auto-detection for several
+Wayland compositors. You write code against the trait, and Iridium figures
 out which IPC socket to poke.
 
 ## Auto-detection
 
 ```rust
-use helium_wsl::compositors;
+use iridium_wsl::compositors;
 
 let mut compositor = compositors::detect()?;
 let workspaces = compositor.workspaces();
@@ -92,11 +92,11 @@ if you already know what compositor is running).
 ## Attaching to a shell
 
 ```rust
-use helium_wsl::{Helium, compositors};
+use iridium_wsl::{Iridium, compositors};
 
 let compositor = compositors::detect()?;
 
-let mut shell = Helium::from_file("bar.slint")
+let mut shell = Iridium::from_file("bar.slint")
     .surface("main")
     .build()?;
 

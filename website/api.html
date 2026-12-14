@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>API — Helium</title>
+<title>API — Iridium</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
 <div class="wrapper">
 
 <nav>
-  <div class="logo"><a href="index.html">Helium</a></div>
+  <div class="logo"><a href="index.html">Iridium</a></div>
   <span class="nav-section">Overview</span>
   <a href="index.html" class="page-link">Getting Started</a>
   <span class="nav-section">Reference</span>
@@ -67,20 +67,20 @@
       <tr><td><code>(AnchorEdge, AnchorEdge, AnchorEdge, AnchorEdge)</code></td><td><code>.anchor((AnchorEdge::Top, AnchorEdge::Bottom, AnchorEdge::Left, AnchorEdge::Right))</code></td></tr>
     </table>
 
-    <div class="callout">This trait is <strong>sealed</strong> — it cannot be implemented outside of Helium.</div>
+    <div class="callout">This trait is <strong>sealed</strong> — it cannot be implemented outside of Iridium.</div>
   </section>
 
-  <!-- ─── Helium ─── -->
-  <section id="helium">
-    <h2>Helium</h2>
-    <div class="type-header"><span class="keyword">struct</span> <span class="type-name">Helium</span></div>
+  <!-- ─── Iridium ─── -->
+  <section id="iridium">
+    <h2>Iridium</h2>
+    <div class="type-header"><span class="keyword">struct</span> <span class="type-name">Iridium</span></div>
     <p>Entry point for building a shell. Call one of the constructor methods to get a <code>ShellInitializer</code>.</p>
 
     <h3>Methods</h3>
 
     <div class="method">
       <div class="sig"><span class="keyword">pub fn</span> <span class="fn-name">from_file</span>(path: <span class="type">impl AsRef&lt;Path&gt;</span>) -> <span class="type">ShellInitializer</span></div>
-      <div class="desc">Start building a Helium shell from a <code>.slint</code> file. The file is compiled with the Slint interpreter at runtime.</div>
+      <div class="desc">Start building a Iridium shell from a <code>.slint</code> file. The file is compiled with the Slint interpreter at runtime.</div>
     </div>
 
     <div class="method">
@@ -100,7 +100,7 @@
   </section>
 
   <!-- ─── ShellInitializer ─── -->
-  <section id="heliumbuilder">
+  <section id="iridiumbuilder">
     <h2>ShellInitializer</h2>
     <div class="type-header"><span class="keyword">struct</span> <span class="type-name">ShellInitializer</span></div>
     <p>Wraps a <code>ShellBuilder</code> before any surfaces are configured. Chain calls to <code>.surface()</code> to define each surface, then finish with <code>.build()</code>.</p>
@@ -113,13 +113,13 @@
     </div>
 
     <div class="method">
-      <div class="sig"><span class="keyword">pub fn</span> <span class="fn-name">build</span>(self) -> <span class="type">Result&lt;ShellInstance, HeliumError&gt;</span></div>
+      <div class="sig"><span class="keyword">pub fn</span> <span class="fn-name">build</span>(self) -> <span class="type">Result&lt;ShellInstance, IridiumError&gt;</span></div>
       <div class="desc">Build the shell directly using a default <code>"Main"</code> surface. Only call this if you haven't called <code>.surface()</code> — otherwise, finish with <code>SurfaceInitializer::build()</code>.</div>
     </div>
   </section>
 
   <!-- ─── SurfaceInitializer ─── -->
-  <section id="heliumsurfacebuilder">
+  <section id="iridiumsurfacebuilder">
     <h2>SurfaceInitializer</h2>
     <div class="type-header"><span class="keyword">struct</span> <span class="type-name">SurfaceInitializer</span></div>
     <p>Fluent builder for configuring individual surfaces. Chain dimension and anchor methods, then call <code>.surface()</code> for the next surface or <code>.build()</code> / <code>.run()</code> to finish.</p>
@@ -172,12 +172,12 @@
     </div>
 
     <div class="method">
-      <div class="sig"><span class="keyword">pub fn</span> <span class="fn-name">build</span>(self) -> <span class="type">Result&lt;ShellInstance, HeliumError&gt;</span></div>
+      <div class="sig"><span class="keyword">pub fn</span> <span class="fn-name">build</span>(self) -> <span class="type">Result&lt;ShellInstance, IridiumError&gt;</span></div>
       <div class="desc">Build the shell and return a runtime handle. Call <code>.run()</code> on the runtime to start the event loop.</div>
     </div>
 
     <div class="method">
-      <div class="sig"><span class="keyword">pub fn</span> <span class="fn-name">run</span>(self) -> <span class="type">Result&lt;(), HeliumError&gt;</span></div>
+      <div class="sig"><span class="keyword">pub fn</span> <span class="fn-name">run</span>(self) -> <span class="type">Result&lt;(), IridiumError&gt;</span></div>
       <div class="desc">Build and run the shell event loop (blocks the current thread). Equivalent to <code>.build()?.run()</code>.</div>
     </div>
   </section>
@@ -186,7 +186,7 @@
   <section id="shellinstance">
     <h2>ShellInstance</h2>
     <div class="type-header"><span class="keyword">struct</span> <span class="type-name">ShellInstance</span></div>
-    <p>A running Helium shell instance. Returned by <code>SurfaceInitializer::build()</code>.</p>
+    <p>A running Iridium shell instance. Returned by <code>SurfaceInitializer::build()</code>.</p>
 
     <h3>Methods</h3>
 
@@ -201,7 +201,7 @@
     </div>
 
     <div class="method">
-      <div class="sig"><span class="keyword">pub fn</span> <span class="fn-name">run</span>(&amp;mut self) -> <span class="type">Result&lt;(), HeliumError&gt;</span></div>
+      <div class="sig"><span class="keyword">pub fn</span> <span class="fn-name">run</span>(&amp;mut self) -> <span class="type">Result&lt;(), IridiumError&gt;</span></div>
       <div class="desc">Run the event loop (blocks). Call this after building to start processing Wayland events and rendering the surface.</div>
     </div>
 
@@ -211,12 +211,12 @@
     </div>
 
     <div class="method">
-      <div class="sig"><span class="keyword">pub fn</span> <span class="fn-name">on_tick</span>(&amp;mut self, interval: <span class="type">Duration</span>, cb: <span class="type">impl FnMut(&amp;mut TickContext) + 'static</span>) -> <span class="type">Result&lt;(), HeliumError&gt;</span></div>
+      <div class="sig"><span class="keyword">pub fn</span> <span class="fn-name">on_tick</span>(&amp;mut self, interval: <span class="type">Duration</span>, cb: <span class="type">impl FnMut(&amp;mut TickContext) + 'static</span>) -> <span class="type">Result&lt;(), IridiumError&gt;</span></div>
       <div class="desc">Register a repeating timer. The callback receives a <code>TickContext</code>.</div>
     </div>
 
     <div class="method">
-      <div class="sig"><span class="keyword">pub fn</span> <span class="fn-name">on_ipc</span>(&amp;mut self, fd: <span class="type">RawFd</span>, cb: <span class="type">impl FnMut(&amp;mut IpcContext) + 'static</span>) -> <span class="type">Result&lt;(), HeliumError&gt;</span></div>
+      <div class="sig"><span class="keyword">pub fn</span> <span class="fn-name">on_ipc</span>(&amp;mut self, fd: <span class="type">RawFd</span>, cb: <span class="type">impl FnMut(&amp;mut IpcContext) + 'static</span>) -> <span class="type">Result&lt;(), IridiumError&gt;</span></div>
       <div class="desc">Watch a raw file descriptor for readability. The callback receives an <code>IpcContext</code>.</div>
     </div>
 
@@ -236,12 +236,12 @@
     </div>
 
     <div class="method">
-      <div class="sig"><span class="keyword">pub fn</span> <span class="fn-name">on_compositor_event</span>(&amp;mut self, compositor: <span class="type">Box&lt;dyn Compositor&gt;</span>, cb: <span class="type">impl FnMut(CompositorEvent, &amp;mut TickContext) + 'static</span>) -> <span class="type">Result&lt;(), HeliumError&gt;</span></div>
+      <div class="sig"><span class="keyword">pub fn</span> <span class="fn-name">on_compositor_event</span>(&amp;mut self, compositor: <span class="type">Box&lt;dyn Compositor&gt;</span>, cb: <span class="type">impl FnMut(CompositorEvent, &amp;mut TickContext) + 'static</span>) -> <span class="type">Result&lt;(), IridiumError&gt;</span></div>
       <div class="desc">Connect to the compositor's event socket and fire the callback on events.</div>
     </div>
 
     <div class="method">
-      <div class="sig"><span class="keyword">pub fn</span> <span class="fn-name">attach_adapters</span>(&amp;mut self, registry: <span class="type">AdapterRegistry</span>, tick_interval: <span class="type">Duration</span>, surface: <span class="type">&amp;str</span>) -> <span class="type">Result&lt;(), HeliumError&gt;</span></div>
+      <div class="sig"><span class="keyword">pub fn</span> <span class="fn-name">attach_adapters</span>(&amp;mut self, registry: <span class="type">AdapterRegistry</span>, tick_interval: <span class="type">Duration</span>, surface: <span class="type">&amp;str</span>) -> <span class="type">Result&lt;(), IridiumError&gt;</span></div>
       <div class="desc">Register a repeating timer that ticks all adapters and applies their property changes to the named surface.</div>
     </div>
 
@@ -356,11 +356,11 @@
     </table>
   </section>
 
-  <!-- ─── HeliumError ─── -->
-  <section id="heliumerror">
-    <h2>HeliumError</h2>
-    <div class="type-header"><span class="keyword">enum</span> <span class="type-name">HeliumError</span></div>
-    <p>Unified error type for all Helium operations. Implements <code>std::error::Error</code> via <code>thiserror</code>.</p>
+  <!-- ─── IridiumError ─── -->
+  <section id="iridiumerror">
+    <h2>IridiumError</h2>
+    <div class="type-header"><span class="keyword">enum</span> <span class="type-name">IridiumError</span></div>
+    <p>Unified error type for all Iridium operations. Implements <code>std::error::Error</code> via <code>thiserror</code>.</p>
 
     <h3>Variants</h3>
     <table>
@@ -377,10 +377,10 @@
   <section id="raw">
     <h2>raw module</h2>
     <p>
-      The <code>helium_wsl::raw</code> module re-exports the full <code>layer_shika</code> crate.
-      Use this escape hatch when you need access to raw Wayland types that Helium doesn't wrap.
+      The <code>iridium_wsl::raw</code> module re-exports the full <code>layer_shika</code> crate.
+      Use this escape hatch when you need access to raw Wayland types that Iridium doesn't wrap.
     </p>
-    <pre><code class="language-rust">use helium_wsl::raw::layer_shika::*;</code></pre>
+    <pre><code class="language-rust">use iridium_wsl::raw::layer_shika::*;</code></pre>
   </section>
 
   <!-- ─── TickContext ─── -->
@@ -501,17 +501,17 @@
   <!-- ─── Prelude ─── -->
   <section id="prelude">
     <h2>Prelude</h2>
-    <pre><code class="language-rust">use helium_wsl::prelude::*;</code></pre>
-    <p>Brings into scope: <code>AnchorEdge</code>, <code>CompositorEvent</code>, <code>Helium</code>, <code>IntoSlintValue</code>, <code>IpcContext</code>, <code>Key</code>, <code>KeyboardMode</code>, <code>KeyEvent</code>, <code>Layer</code>, <code>Modifiers</code>, <code>MonitorPolicy</code>, <code>PropertyBatch</code>, <code>ShellInitializer</code>, <code>ShellInstance</code>, <code>SurfaceInitializer</code>, <code>TickContext</code>, <code>WindowDiffusion</code>.</p>
+    <pre><code class="language-rust">use iridium_wsl::prelude::*;</code></pre>
+    <p>Brings into scope: <code>AnchorEdge</code>, <code>CompositorEvent</code>, <code>Iridium</code>, <code>IntoSlintValue</code>, <code>IpcContext</code>, <code>Key</code>, <code>KeyboardMode</code>, <code>KeyEvent</code>, <code>Layer</code>, <code>Modifiers</code>, <code>MonitorPolicy</code>, <code>PropertyBatch</code>, <code>ShellInitializer</code>, <code>ShellInstance</code>, <code>SurfaceInitializer</code>, <code>TickContext</code>, <code>WindowDiffusion</code>.</p>
   </section>
 
   <!-- ─── Macros ─── -->
   <section id="macros">
     <h2>Macros</h2>
 
-    <h3><code>helium_config!</code></h3>
+    <h3><code>iridium_config!</code></h3>
     <p>Declare typed config structs with defaults. Generates nested serde-deserializable structs with <code>Default</code>, <code>load(path)</code>, <code>save(path)</code>, and <code>reload(path)</code> methods.</p>
-    <pre><code class="language-rust">helium_config! {
+    <pre><code class="language-rust">iridium_config! {
     Config {
         bar: {
             height: u32 = 42,
@@ -522,18 +522,18 @@
     }
 }</code></pre>
 
-    <h3><code>helium_struct!</code></h3>
+    <h3><code>iridium_struct!</code></h3>
     <p>Generate a plain struct with <code>Debug</code>, <code>Clone</code>, <code>PartialEq</code>, public fields, and a <code>new()</code> constructor.</p>
-    <pre><code class="language-rust">helium_struct! {
+    <pre><code class="language-rust">iridium_struct! {
     Foo {
         name: String,
         count: i32,
     }
 }</code></pre>
 
-    <h3><code>helium_model!</code></h3>
+    <h3><code>iridium_model!</code></h3>
     <p>Generate a Slint-compatible model wrapper around <code>Vec&lt;T&gt;</code>. Exposes <code>push</code>, <code>clear</code>, <code>from_vec</code>, <code>set_vec</code>, and <code>row_count</code>. Implements <code>Into&lt;slint_interpreter::Value&gt;</code>.</p>
-    <pre><code class="language-rust">helium_model! { MyModel(String) }
+    <pre><code class="language-rust">iridium_model! { MyModel(String) }
 
 let model = MyModel::from_vec(vec!["a".into(), "b".into()]);
 let value: slint_interpreter::Value = model.into();</code></pre>

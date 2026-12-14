@@ -180,10 +180,10 @@ fn gen_load_method(root: &StructDef) -> proc_macro2::TokenStream {
             /// the path (creating parent directories as needed) and returned.
             /// If the file exists but contains invalid JSON, a parse error is
             /// returned.
-            pub fn load(path: impl AsRef<std::path::Path>) -> Result<Self, helium_wsl::ConfigError> {
+            pub fn load(path: impl AsRef<std::path::Path>) -> Result<Self, iridium_wsl::ConfigError> {
                 match std::fs::read_to_string(path.as_ref()) {
                     Ok(content) => {
-                        serde_json::from_str(&content).map_err(helium_wsl::ConfigError::parsing)
+                        serde_json::from_str(&content).map_err(iridium_wsl::ConfigError::parsing)
                     }
                     Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
                         if let Some(parent) = path.as_ref().parent() {
@@ -195,24 +195,24 @@ fn gen_load_method(root: &StructDef) -> proc_macro2::TokenStream {
                         }
                         Ok(default)
                     }
-                    Err(e) => Err(helium_wsl::ConfigError::reading(e)),
+                    Err(e) => Err(iridium_wsl::ConfigError::reading(e)),
                 }
             }
 
             /// Re-read the config from a JSON file, replacing the current values.
-            pub fn reload(&mut self, path: impl AsRef<std::path::Path>) -> Result<(), helium_wsl::ConfigError> {
-                let content = std::fs::read_to_string(path.as_ref()).map_err(helium_wsl::ConfigError::reading)?;
-                *self = serde_json::from_str(&content).map_err(helium_wsl::ConfigError::parsing)?;
+            pub fn reload(&mut self, path: impl AsRef<std::path::Path>) -> Result<(), iridium_wsl::ConfigError> {
+                let content = std::fs::read_to_string(path.as_ref()).map_err(iridium_wsl::ConfigError::reading)?;
+                *self = serde_json::from_str(&content).map_err(iridium_wsl::ConfigError::parsing)?;
                 Ok(())
             }
 
             /// Save config to a JSON file, creating parent directories if needed.
-            pub fn save(&self, path: impl AsRef<std::path::Path>) -> Result<(), helium_wsl::ConfigError> {
+            pub fn save(&self, path: impl AsRef<std::path::Path>) -> Result<(), iridium_wsl::ConfigError> {
                 if let Some(parent) = path.as_ref().parent() {
-                    std::fs::create_dir_all(parent).map_err(helium_wsl::ConfigError::reading)?;
+                    std::fs::create_dir_all(parent).map_err(iridium_wsl::ConfigError::reading)?;
                 }
-                let content = serde_json::to_string_pretty(self).map_err(helium_wsl::ConfigError::parsing)?;
-                std::fs::write(path.as_ref(), content).map_err(helium_wsl::ConfigError::reading)?;
+                let content = serde_json::to_string_pretty(self).map_err(iridium_wsl::ConfigError::parsing)?;
+                std::fs::write(path.as_ref(), content).map_err(iridium_wsl::ConfigError::reading)?;
                 Ok(())
             }
         }
@@ -220,7 +220,7 @@ fn gen_load_method(root: &StructDef) -> proc_macro2::TokenStream {
 }
 
 #[proc_macro]
-pub fn helium_config(input: TokenStream) -> TokenStream {
+pub fn iridium_config(input: TokenStream) -> TokenStream {
     let config: ConfigInput = syn::parse_macro_input!(input);
     let root = &config.root;
 
@@ -235,7 +235,7 @@ pub fn helium_config(input: TokenStream) -> TokenStream {
     TokenStream::from(expanded)
 }
 
-/// Parse input for `helium_struct!`.
+/// Parse input for `iridium_struct!`.
 struct StructInput {
     name: Ident,
     fields: Vec<(Ident, Box<Type>)>,
@@ -267,7 +267,7 @@ impl Parse for StructInput {
 /// Each field is `pub`.
 ///
 /// ```ignore
-/// helium_struct! {
+/// iridium_struct! {
 ///     Foo {
 ///         name: String,
 ///         count: i32,
@@ -275,7 +275,7 @@ impl Parse for StructInput {
 /// }
 /// ```
 #[proc_macro]
-pub fn helium_struct(input: TokenStream) -> TokenStream {
+pub fn iridium_struct(input: TokenStream) -> TokenStream {
     let input: StructInput = syn::parse_macro_input!(input);
     let name = &input.name;
     let field_names: Vec<_> = input.fields.iter().map(|(n, _)| n).collect();
@@ -298,7 +298,7 @@ pub fn helium_struct(input: TokenStream) -> TokenStream {
     TokenStream::from(expanded)
 }
 
-/// Parse input for `helium_model!`.
+/// Parse input for `iridium_model!`.
 struct ModelInput {
     name: Ident,
     ty: Box<Type>,
@@ -321,10 +321,10 @@ impl Parse for ModelInput {
 /// `slint_interpreter::Value` for use with Slint `for` loops.
 ///
 /// ```ignore
-/// helium_model! { MyModel(i32) }
+/// iridium_model! { MyModel(i32) }
 /// ```
 #[proc_macro]
-pub fn helium_model(input: TokenStream) -> TokenStream {
+pub fn iridium_model(input: TokenStream) -> TokenStream {
     let input: ModelInput = syn::parse_macro_input!(input);
     let name = &input.name;
     let ty = &input.ty;

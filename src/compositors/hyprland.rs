@@ -50,18 +50,18 @@ pub struct Hyprland {
 }
 
 impl Hyprland {
-    pub fn connect() -> Result<Self, crate::HeliumError> {
+    pub fn connect() -> Result<Self, crate::IridiumError> {
         let sig = std::env::var("HYPRLAND_INSTANCE_SIGNATURE")
-            .map_err(|_| crate::HeliumError::Compositor("HYPRLAND_INSTANCE_SIGNATURE not set".into()))?;
+            .map_err(|_| crate::IridiumError::Compositor("HYPRLAND_INSTANCE_SIGNATURE not set".into()))?;
         let runtime = std::env::var("XDG_RUNTIME_DIR")
             .unwrap_or_else(|_| "/run/user/1000".into());
         let base = PathBuf::from(runtime).join("hypr").join(&sig);
         let socket = base.join(".socket.sock");
         let event_socket = base.join(".socket2.sock");
         UnixStream::connect(&socket)
-            .map_err(|e| crate::HeliumError::Compositor(format!("cannot connect to Hyprland: {e}")))?;
+            .map_err(|e| crate::IridiumError::Compositor(format!("cannot connect to Hyprland: {e}")))?;
         let event_stream = UnixStream::connect(&event_socket)
-            .map_err(|e| crate::HeliumError::Compositor(format!("cannot connect to Hyprland event socket: {e}")))?;
+            .map_err(|e| crate::IridiumError::Compositor(format!("cannot connect to Hyprland event socket: {e}")))?;
         let event_reader = Some(BufReader::new(event_stream));
         Ok(Hyprland { socket, event_socket, event_reader, on_workspace_change_cb: None, on_window_focus_cb: None, previous_focus: None, event_queue: VecDeque::new() })
     }

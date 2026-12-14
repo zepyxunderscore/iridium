@@ -1,22 +1,22 @@
-# Helium Examples
+# Iridium Examples
 
-Slint UI definitions for Helium-powered Wayland shell surfaces.
+Slint UI definitions for Iridium-powered Wayland shell surfaces.
 
 ## Prerequisites
 
-- Rust with the `helium` crate
+- Rust with the `iridium` crate
 - A Wayland compositor (Hyprland, Niri, Sway, etc.)
 
 ## Usage
 
 Each `.slint` file defines a reusable component. Load them in your Rust
-code via `Helium::from_file`:
+code via `Iridium::from_file`:
 
 ```rust
-use helium_wsl::{AnchorEdge, Helium};
+use iridium_wsl::{AnchorEdge, Iridium};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let mut shell = Helium::from_file("examples/minimal-bar.slint")
+    let mut shell = Iridium::from_file("examples/minimal-bar.slint")
         .surface("main")
         .size(1920, 42)
         .anchor((AnchorEdge::Top, AnchorEdge::Left, AnchorEdge::Right))

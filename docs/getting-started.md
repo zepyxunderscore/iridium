@@ -1,14 +1,14 @@
 # Getting Started
 
-Install Helium and build your first Wayland shell surface.
+Install Iridium and build your first Wayland shell surface.
 
 ## Installation
 
-Add Helium to your `Cargo.toml`:
+Add Iridium to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-helium-wsl = "0.2.3"
+iridium-wsl = "0.2.3"
 ```
 
 ### Minimal install (no D-Bus services)
@@ -18,7 +18,7 @@ Bluetooth backends, disable the default features:
 
 ```toml
 [dependencies]
-helium-wsl = { version = "0.2.3", default-features = false }
+iridium-wsl = { version = "0.2.3", default-features = false }
 ```
 
 ## Feature flags overview
@@ -61,10 +61,10 @@ export component Bar {
 Then create the surface in Rust:
 
 ```rust
-use helium_wsl::{AnchorEdge, Helium, Layer};
+use iridium_wsl::{AnchorEdge, Iridium, Layer};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let mut shell = Helium::from_file("bar.slint")
+    let mut shell = Iridium::from_file("bar.slint")
         .surface("main")
         .size(1920, 42)
         .anchor((AnchorEdge::Top, AnchorEdge::Left, AnchorEdge::Right))
@@ -83,14 +83,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ## Running
 
-Make sure you have a Wayland compositor running — Helium connects through
+Make sure you have a Wayland compositor running — Iridium connects through
 `layer-shika` and does not need any special permissions. If you see nothing
 happen, check that `$WAYLAND_DISPLAY` is set (it usually is).
 
 ## What's next
 
 - [Anchors](anchors.md) — tuple-based anchor API
-- [Config](config.md) — the `helium_config!` macro with `load`, `save`, `reload`
+- [Config](config.md) — the `iridium_config!` macro with `load`, `save`, `reload`
 - [Services](services.md) — audio, backlight, network, power, and more
 - [Compositors](compositors.md) — unified IPC with your window manager
 - [Adapters](adapters.md) — wiring config to surface properties

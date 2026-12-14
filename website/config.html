@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Config — Helium</title>
+<title>Config — Iridium</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
 <div class="wrapper">
 
 <nav>
-  <div class="logo"><a href="index.html">Helium</a></div>
+  <div class="logo"><a href="index.html">Iridium</a></div>
   <span class="nav-section">Overview</span>
   <a href="index.html" class="page-link">Getting Started</a>
   <span class="nav-section">Reference</span>
@@ -33,13 +33,13 @@
   <div class="content">
   <div class="hero">
     <h1>Config</h1>
-    <p>The helium_config! proc macro reference</p>
+    <p>The iridium_config! proc macro reference</p>
   </div>
 
   <section>
     <h2>Overview</h2>
     <p>
-      <code>helium_config!</code> is a proc macro that lets you declare typed
+      <code>iridium_config!</code> is a proc macro that lets you declare typed
       configuration structs using a concise DSL. Each field can have a type
       and a default value. Nested <code>{ }</code> blocks generate recursive
       structs. All generated types derive <code>Debug</code>,
@@ -52,7 +52,7 @@
 
   <section>
     <h2>DSL Syntax</h2>
-    <pre><code class="language-rust">helium_config! {
+    <pre><code class="language-rust">iridium_config! {
     YourConfigName {
         field_name: Type = default_value,
         nested_block: {
@@ -74,7 +74,7 @@
   <section>
     <h2>Generated Code</h2>
     <p>For this input:</p>
-    <pre><code class="language-rust">helium_config! {
+    <pre><code class="language-rust">iridium_config! {
     Config {
         bar: {
             height: u32 = 42,

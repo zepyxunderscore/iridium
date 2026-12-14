@@ -1,7 +1,7 @@
 use clap::{Parser, Subcommand};
 
 #[derive(Parser)]
-#[command(name = "helium", about = "Helium WiFi, Bluetooth, and Window CLI")]
+#[command(name = "iridium", about = "Iridium WiFi, Bluetooth, and Window CLI")]
 struct Cli {
     #[command(subcommand)]
     command: Commands,
@@ -116,7 +116,7 @@ fn main() {
 fn handle_wifi(action: WifiAction) {
     match action {
         WifiAction::Status => {
-            match helium_wsl::services::network::status() {
+            match iridium_wsl::services::network::status() {
                 Ok(s) => {
                     println!("Connected:      {}", if s.connected { "yes" } else { "no" });
                     println!("Type:           {:?}", s.connection_type);
@@ -135,7 +135,7 @@ fn handle_wifi(action: WifiAction) {
             }
         }
         WifiAction::Scan => {
-            match helium_wsl::services::network::scan() {
+            match iridium_wsl::services::network::scan() {
                 Ok(aps) => {
                     if aps.is_empty() {
                         println!("No access points found.");
@@ -151,19 +151,19 @@ fn handle_wifi(action: WifiAction) {
             }
         }
         WifiAction::Connect { ssid, password } => {
-            match helium_wsl::services::network::connect(&ssid, password.as_deref()) {
+            match iridium_wsl::services::network::connect(&ssid, password.as_deref()) {
                 Ok(()) => println!("Connected to '{ssid}'"),
                 Err(e) => eprintln!("Error: {e}"),
             }
         }
         WifiAction::Disconnect => {
-            match helium_wsl::services::network::disconnect() {
+            match iridium_wsl::services::network::disconnect() {
                 Ok(()) => println!("Disconnected"),
                 Err(e) => eprintln!("Error: {e}"),
             }
         }
         WifiAction::Saved => {
-            match helium_wsl::services::network::saved_connections() {
+            match iridium_wsl::services::network::saved_connections() {
                 Ok(conns) => {
                     if conns.is_empty() {
                         println!("No saved connections.");
@@ -181,7 +181,7 @@ fn handle_wifi(action: WifiAction) {
             }
         }
         WifiAction::Forget { target } => {
-            match helium_wsl::services::network::forget(&target) {
+            match iridium_wsl::services::network::forget(&target) {
                 Ok(()) => println!("Forgot '{target}'"),
                 Err(e) => eprintln!("Error: {e}"),
             }
@@ -192,7 +192,7 @@ fn handle_wifi(action: WifiAction) {
 fn handle_bluetooth(action: BluetoothAction) {
     match action {
         BluetoothAction::Status => {
-            match helium_wsl::services::bluetooth::state() {
+            match iridium_wsl::services::bluetooth::state() {
                 Ok(s) => {
                     println!("Adapter:        {}", s.name);
                     println!("Address:        {}", s.address);
@@ -211,7 +211,7 @@ fn handle_bluetooth(action: BluetoothAction) {
             }
         }
         BluetoothAction::Devices => {
-            match helium_wsl::services::bluetooth::devices() {
+            match iridium_wsl::services::bluetooth::devices() {
                 Ok(devs) => {
                     if devs.is_empty() {
                         println!("No devices found.");
@@ -229,7 +229,7 @@ fn handle_bluetooth(action: BluetoothAction) {
         }
         BluetoothAction::Scan => {
             println!("Scanning for 5 seconds...");
-            match helium_wsl::services::bluetooth::scan() {
+            match iridium_wsl::services::bluetooth::scan() {
                 Ok(devs) => {
                     if devs.is_empty() {
                         println!("No devices found during scan.");
@@ -245,61 +245,61 @@ fn handle_bluetooth(action: BluetoothAction) {
             }
         }
         BluetoothAction::ScanStart => {
-            match helium_wsl::services::bluetooth::start_discovery() {
+            match iridium_wsl::services::bluetooth::start_discovery() {
                 Ok(()) => println!("Discovery started"),
                 Err(e) => eprintln!("Error: {e}"),
             }
         }
         BluetoothAction::ScanStop => {
-            match helium_wsl::services::bluetooth::stop_discovery() {
+            match iridium_wsl::services::bluetooth::stop_discovery() {
                 Ok(()) => println!("Discovery stopped"),
                 Err(e) => eprintln!("Error: {e}"),
             }
         }
         BluetoothAction::Connect { address } => {
-            match helium_wsl::services::bluetooth::connect(&address) {
+            match iridium_wsl::services::bluetooth::connect(&address) {
                 Ok(()) => println!("Connected to {address}"),
                 Err(e) => eprintln!("Error: {e}"),
             }
         }
         BluetoothAction::Disconnect { address } => {
-            match helium_wsl::services::bluetooth::disconnect(&address) {
+            match iridium_wsl::services::bluetooth::disconnect(&address) {
                 Ok(()) => println!("Disconnected {address}"),
                 Err(e) => eprintln!("Error: {e}"),
             }
         }
         BluetoothAction::Pair { address } => {
-            match helium_wsl::services::bluetooth::pair(&address) {
+            match iridium_wsl::services::bluetooth::pair(&address) {
                 Ok(()) => println!("Paired with {address}"),
                 Err(e) => eprintln!("Error: {e}"),
             }
         }
         BluetoothAction::Unpair { address } => {
-            match helium_wsl::services::bluetooth::unpair(&address) {
+            match iridium_wsl::services::bluetooth::unpair(&address) {
                 Ok(()) => println!("Unpaired {address}"),
                 Err(e) => eprintln!("Error: {e}"),
             }
         }
         BluetoothAction::On => {
-            match helium_wsl::services::bluetooth::set_enabled(true) {
+            match iridium_wsl::services::bluetooth::set_enabled(true) {
                 Ok(()) => println!("Bluetooth enabled"),
                 Err(e) => eprintln!("Error: {e}"),
             }
         }
         BluetoothAction::Off => {
-            match helium_wsl::services::bluetooth::set_enabled(false) {
+            match iridium_wsl::services::bluetooth::set_enabled(false) {
                 Ok(()) => println!("Bluetooth disabled"),
                 Err(e) => eprintln!("Error: {e}"),
             }
         }
         BluetoothAction::Trust { address } => {
-            match helium_wsl::services::bluetooth::trust(&address, true) {
+            match iridium_wsl::services::bluetooth::trust(&address, true) {
                 Ok(()) => println!("Trusted {address}"),
                 Err(e) => eprintln!("Error: {e}"),
             }
         }
         BluetoothAction::Block { address } => {
-            match helium_wsl::services::bluetooth::block(&address, true) {
+            match iridium_wsl::services::bluetooth::block(&address, true) {
                 Ok(()) => println!("Blocked {address}"),
                 Err(e) => eprintln!("Error: {e}"),
             }
@@ -317,7 +317,7 @@ fn handle_window(action: WindowAction) {
             }
             #[cfg(feature = "compositors")]
             {
-                match helium_wsl::compositors::detect() {
+                match iridium_wsl::compositors::detect() {
                     Ok(mut comp) => {
                         match comp.active_window() {
                             Some(w) => {
@@ -341,19 +341,19 @@ fn handle_window(action: WindowAction) {
             }
             #[cfg(feature = "compositors")]
             {
-                match helium_wsl::compositors::detect() {
+                match iridium_wsl::compositors::detect() {
                     Ok(mut comp) => {
                         println!("Watching for window focus changes (Ctrl+C to stop)...");
                         if let Some(_fd) = comp.event_fd() {
-                                            let mut _last_focus: Option<helium_wsl::compositors::Window> = None;
+                                            let mut _last_focus: Option<iridium_wsl::compositors::Window> = None;
                             loop {
                                 if let Some(event) = comp.poll_event() {
                                     match event {
-                                        helium_wsl::CompositorEvent::WindowFocused(w) => {
+                                        iridium_wsl::CompositorEvent::WindowFocused(w) => {
                                             println!("Focused:  {} ({})", w.title, w.class);
                                             _last_focus = Some(w);
                                         }
-                                        helium_wsl::CompositorEvent::WindowDiffusion(d) => {
+                                        iridium_wsl::CompositorEvent::WindowDiffusion(d) => {
                                             let unfocused = d.unfocused.map(|w| format!("{} ({})", w.title, w.class)).unwrap_or("none".into());
                                             let focused = d.focused.map(|w| format!("{} ({})", w.title, w.class)).unwrap_or("none".into());
                                             println!("Diffusion: {unfocused} → {focused}");

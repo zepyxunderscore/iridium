@@ -21,9 +21,9 @@ impl ConfigError {
     }
 }
 
-/// Re-export of the [`helium_config!`](crate::helium_config) proc macro.
+/// Re-export of the [`iridium_config!`](crate::iridium_config) proc macro.
 ///
 /// The macro generates a config struct with whatever name you give it
 /// (typically `Config`). All generated types are re-exported here.
 #[doc(inline)]
-pub use helium_wsl_macros::*;
+pub use iridium_wsl_macros::*;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Examples — Helium</title>
+<title>Examples — Iridium</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
 <div class="wrapper">
 
 <nav>
-  <div class="logo"><a href="index.html">Helium</a></div>
+  <div class="logo"><a href="index.html">Iridium</a></div>
   <span class="nav-section">Overview</span>
   <a href="index.html" class="page-link">Getting Started</a>
   <span class="nav-section">Reference</span>
@@ -41,7 +41,7 @@
     <h2>Running the Examples</h2>
     <p>
       All examples are in the <code>examples/</code> directory. Each <code>.slint</code> file
-      defines a reusable UI component. The Rust code loads it via <code>Helium::from_file()</code>.
+      defines a reusable UI component. The Rust code loads it via <code>Iridium::from_file()</code>.
     </p>
     <p>Example structure:</p>
     <pre><code>examples/
@@ -74,10 +74,10 @@ export component MinimalBar {
         }
     }
 }</code></pre>
-    <pre><code class="language-rust">use helium_wsl::{AnchorEdge, Helium};
+    <pre><code class="language-rust">use iridium_wsl::{AnchorEdge, Iridium};
 
 fn main() -> Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
-    let mut runtime = Helium::from_file("examples/minimal-bar.slint")
+    let mut runtime = Iridium::from_file("examples/minimal-bar.slint")
         .surface("Main")      // matches component name
         .size(1920, 42)
         .anchor((AnchorEdge::Top, AnchorEdge::Left, AnchorEdge::Right))
@@ -113,13 +113,13 @@ export component ClockBar {
         }
     }
 }</code></pre>
-    <pre><code class="language-rust">use helium_wsl::{
-    AnchorEdge, Helium,
+    <pre><code class="language-rust">use iridium_wsl::{
+    AnchorEdge, Iridium,
     adapters::{adapters, ClockAdapter, AdapterRegistry, AdapterCtx},
 };
 
 fn main() -> Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
-    let mut runtime = Helium::from_file("examples/clock-bar.slint")
+    let mut runtime = Iridium::from_file("examples/clock-bar.slint")
         .surface("ClockBar")
         .size(200, 42)
         .anchor((AnchorEdge::Top, AnchorEdge::Right))
@@ -174,13 +174,13 @@ export component WorkspaceBar {
         }
     }
 }</code></pre>
-    <pre><code class="language-rust">use helium_wsl::{
-    AnchorEdge, Helium,
+    <pre><code class="language-rust">use iridium_wsl::{
+    AnchorEdge, Iridium,
     adapters::{WorkspacesAdapter},
 };
 
 fn main() -> Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
-    let mut runtime = Helium::from_file("examples/workspace-bar.slint")
+    let mut runtime = Iridium::from_file("examples/workspace-bar.slint")
         .surface("WorkspaceBar")
         .size(180, 42)
         .anchor((AnchorEdge::Top, AnchorEdge::Left))

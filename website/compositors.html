@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Compositors — Helium</title>
+<title>Compositors — Iridium</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
 <div class="wrapper">
 
 <nav>
-  <div class="logo"><a href="index.html">Helium</a></div>
+  <div class="logo"><a href="index.html">Iridium</a></div>
   <span class="nav-section">Overview</span>
   <a href="index.html" class="page-link">Getting Started</a>
   <span class="nav-section">Reference</span>
@@ -47,7 +47,7 @@
       <tr><td>1</td><td>Hyprland</td><td><code>HYPRLAND_INSTANCE_SIGNATURE</code></td></tr>
       <tr><td>2</td><td>Niri</td><td><code>NIRI_SOCKET</code></td></tr>
     </table>
-    <pre><code class="language-rust">use helium_wsl::compositors;
+    <pre><code class="language-rust">use iridium_wsl::compositors;
 
 let mut compositor = compositors::detect()?;
 println!("workspaces: {:?}", compositor.workspaces());
@@ -135,7 +135,7 @@ println!("active: {:?}", compositor.active_workspace());</code></pre>
     <p>Connects via <code>$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket.sock</code>.</p>
     <div class="type-header"><span class="keyword">struct</span> <span class="type-name">Hyprland</span></div>
     <div class="method">
-      <div class="sig"><span class="keyword">pub fn</span> <span class="fn-name">connect</span>() -> <span class="type">Result&lt;Self, HeliumError&gt;</span></div>
+      <div class="sig"><span class="keyword">pub fn</span> <span class="fn-name">connect</span>() -> <span class="type">Result&lt;Self, IridiumError&gt;</span></div>
       <div class="desc">Connect to the Hyprland IPC socket.</div>
     </div>
     <div class="method">
@@ -150,7 +150,7 @@ println!("active: {:?}", compositor.active_workspace());</code></pre>
     <p>Connects via the Unix socket at <code>$NIRI_SOCKET</code>.</p>
     <div class="type-header"><span class="keyword">struct</span> <span class="type-name">Niri</span></div>
     <div class="method">
-      <div class="sig"><span class="keyword">pub fn</span> <span class="fn-name">connect</span>() -> <span class="type">Result&lt;Self, HeliumError&gt;</span></div>
+      <div class="sig"><span class="keyword">pub fn</span> <span class="fn-name">connect</span>() -> <span class="type">Result&lt;Self, IridiumError&gt;</span></div>
       <div class="desc">Connect to the Niri IPC socket.</div>
     </div>
     <div class="method">

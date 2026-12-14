@@ -7,7 +7,7 @@ pub mod niri;
 
 pub use compositor::{Compositor, CompositorEvent, Monitor, Window, WindowDiffusion, Workspace};
 
-pub fn detect() -> Result<Box<dyn Compositor>, crate::HeliumError> {
+pub fn detect() -> Result<Box<dyn Compositor>, crate::IridiumError> {
     #[cfg(feature = "compositor-hyprland")]
     if hyprland::Hyprland::is_running() {
         return Ok(Box::new(hyprland::Hyprland::connect()?));
@@ -16,7 +16,7 @@ pub fn detect() -> Result<Box<dyn Compositor>, crate::HeliumError> {
     if niri::Niri::is_running() {
         return Ok(Box::new(niri::Niri::connect()?));
     }
-    Err(crate::HeliumError::Compositor(
+    Err(crate::IridiumError::Compositor(
         "no supported compositor detected (set HYPRLAND_INSTANCE_SIGNATURE or NIRI_SOCKET)".into()
     ))
 }

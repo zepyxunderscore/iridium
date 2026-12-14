@@ -17,15 +17,15 @@ pub struct Niri {
 }
 
 impl Niri {
-    pub fn connect() -> Result<Self, crate::HeliumError> {
+    pub fn connect() -> Result<Self, crate::IridiumError> {
         let path = std::env::var("NIRI_SOCKET")
-            .map_err(|_| crate::HeliumError::Compositor("NIRI_SOCKET not set".into()))?;
+            .map_err(|_| crate::IridiumError::Compositor("NIRI_SOCKET not set".into()))?;
         UnixStream::connect(&path)
-            .map_err(|e| crate::HeliumError::Compositor(format!("cannot connect to Niri: {e}")))?;
+            .map_err(|e| crate::IridiumError::Compositor(format!("cannot connect to Niri: {e}")))?;
         let event_stream = UnixStream::connect(&path)
-            .map_err(|e| crate::HeliumError::Compositor(format!("cannot open Niri event stream: {e}")))?;
+            .map_err(|e| crate::IridiumError::Compositor(format!("cannot open Niri event stream: {e}")))?;
         event_stream.set_nonblocking(true)
-            .map_err(|e| crate::HeliumError::Compositor(format!("cannot set Niri event stream non-blocking: {e}")))?;
+            .map_err(|e| crate::IridiumError::Compositor(format!("cannot set Niri event stream non-blocking: {e}")))?;
         let mut event_reader = BufReader::new(event_stream);
         event_reader.get_mut().write_all(b"{\"EventStream\":null}\n").ok();
         let mut ack = String::new();

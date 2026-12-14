@@ -1,18 +1,18 @@
 # Shell API
 
-Helium's public API covers anchors, the shell builder, the runtime handle
+Iridium's public API covers anchors, the shell builder, the runtime handle
 (`ShellInstance`), macros, context handles, and a raw escape hatch to
 `layer-shika`.
 
 ## Building a shell
 
-Start with `Helium::from_file(path)`, configure surfaces via
+Start with `Iridium::from_file(path)`, configure surfaces via
 `SurfaceInitializer`, then `.build()` to get a `ShellInstance`.
 
 ```rust
-use helium_wsl::{Helium, AnchorEdge, Layer, MonitorPolicy};
+use iridium_wsl::{Iridium, AnchorEdge, Layer, MonitorPolicy};
 
-let mut shell = Helium::from_file("ui/bar.slint")
+let mut shell = Iridium::from_file("ui/bar.slint")
     .surface("main")
         .height(42)
         .anchor((AnchorEdge::Top, AnchorEdge::Left, AnchorEdge::Right))
@@ -25,10 +25,10 @@ Alternative entry points:
 
 | Method | Description |
 |--------|-------------|
-| `Helium::from_file(path)` | Load a `.slint` file from disk |
-| `Helium::from_source(code)` | Parse a Slint source string |
-| `Helium::from_compilation(compilation)` | Use a pre-compiled `CompilationResult` |
-| `Helium::from_file_with_compiler(path, compiler)` | Load a `.slint` file with a pre-configured `Compiler` |
+| `Iridium::from_file(path)` | Load a `.slint` file from disk |
+| `Iridium::from_source(code)` | Parse a Slint source string |
+| `Iridium::from_compilation(compilation)` | Use a pre-compiled `CompilationResult` |
+| `Iridium::from_file_with_compiler(path, compiler)` | Load a `.slint` file with a pre-configured `Compiler` |
 
 ### SurfaceInitializer methods
 
@@ -130,7 +130,7 @@ pub fn on_tick(
     &mut self,
     interval: Duration,
     cb: impl FnMut(&mut TickContext) + 'static,
-) -> Result<(), HeliumError>
+) -> Result<(), IridiumError>
 ```
 
 Registers a repeating timer. The callback receives a `TickContext`.
@@ -148,7 +148,7 @@ pub fn on_ipc(
     &mut self,
     fd: RawFd,
     cb: impl FnMut(&mut IpcContext) + 'static,
-) -> Result<(), HeliumError>
+) -> Result<(), IridiumError>
 ```
 
 Watches a raw file descriptor for readability.
@@ -174,7 +174,7 @@ pub fn compositors_mut(&mut self) -> &mut [Box<dyn Compositor>]
 Attach a compositor handle that stays alive for the shell's lifetime.
 
 ```rust
-let compositor = helium_wsl::compositors::detect()?;
+let compositor = iridium_wsl::compositors::detect()?;
 shell.attach_compositor(compositor)
     .on_ready(|sh| {
         let ws = sh.compositors()[0].workspaces();
@@ -189,7 +189,7 @@ pub fn on_compositor_event(
     &mut self,
     compositor: Box<dyn Compositor>,
     cb: impl FnMut(CompositorEvent, &mut TickContext) + 'static,
-) -> Result<(), HeliumError>
+) -> Result<(), IridiumError>
 ```
 
 Connects to the compositor's event socket (via `event_fd()`) and fires
@@ -212,7 +212,7 @@ pub fn attach_adapters(
     registry: AdapterRegistry,
     tick_interval: Duration,
     surface: &str,
-) -> Result<(), HeliumError>
+) -> Result<(), IridiumError>
 ```
 
 Registers a repeating timer that ticks all adapters and applies their
@@ -220,7 +220,7 @@ property changes to the named surface.
 
 ```rust
 use std::time::Duration;
-use helium_wsl::adapters::{AdapterRegistry, ClockAdapter, WorkspacesAdapter};
+use iridium_wsl::adapters::{AdapterRegistry, ClockAdapter, WorkspacesAdapter};
 
 let registry = AdapterRegistry::new(adapters! {
     "clock" => ClockAdapter { format: "%H:%M".into(), ..Default::default() },
@@ -446,10 +446,10 @@ pub struct KeyEvent {
 
 ## Raw access
 
-The full `layer-shika` API lives at `helium_wsl::raw`:
+The full `layer-shika` API lives at `iridium_wsl::raw`:
 
 ```rust
-use helium_wsl::raw::layer_shika;
+use iridium_wsl::raw::layer_shika;
 ```
 
 ## Re-exports
@@ -460,10 +460,10 @@ for convenience.
 ## Prelude
 
 ```rust
-use helium_wsl::prelude::*;
+use iridium_wsl::prelude::*;
 ```
 
-Brings into scope: `AnchorEdge`, `CompositorEvent`, `Helium`,
+Brings into scope: `AnchorEdge`, `CompositorEvent`, `Iridium`,
 `IntoSlintValue`, `IpcContext`, `Key`, `KeyboardMode`, `KeyEvent`,
 `Layer`, `Modifiers`, `MonitorPolicy`, `PropertyBatch`,
 `ShellInitializer`, `ShellInstance`, `SurfaceInitializer`, `TickContext`,
@@ -471,17 +471,17 @@ Brings into scope: `AnchorEdge`, `CompositorEvent`, `Helium`,
 
 ## Macros
 
-### `helium_config!`
+### `iridium_config!`
 
 Declare typed config structs with defaults. See [Config](config.md).
 
-### `helium_struct!`
+### `iridium_struct!`
 
 Generate a plain struct with `Debug`, `Clone`, `PartialEq`, public fields,
 and a `new()` constructor.
 
 ```rust
-helium_struct! {
+iridium_struct! {
     Foo {
         name: String,
         count: i32,
@@ -489,12 +489,12 @@ helium_struct! {
 }
 ```
 
-### `helium_model!`
+### `iridium_model!`
 
 Generate a Slint-compatible model wrapper around `Vec<T>`.
 
 ```rust
-helium_model! { MyModel(String) }
+iridium_model! { MyModel(String) }
 
 let model = MyModel::from_vec(vec!["a".into(), "b".into()]);
 let value: slint_interpreter::Value = model.into();
@@ -508,10 +508,10 @@ The generated type wraps `slint::VecModel<T>` and exposes `push`, `clear`,
 
 Concise adapter registration. See [Adapters](adapters.md).
 
-## HeliumError
+## IridiumError
 
 ```rust
-pub enum HeliumError {
+pub enum IridiumError {
     Compositor(String),
     Shell(String),
     Service(String),

@@ -1,6 +1,6 @@
 # Anchors
 
-Helium replaces `layer-shika`'s bitflag-based anchors with a variadic tuple
+Iridium replaces `layer-shika`'s bitflag-based anchors with a variadic tuple
 API. Fewer ways to accidentally `OR` the wrong bits together.
 
 ## AnchorEdge
@@ -20,9 +20,9 @@ Use tuples of 1–4 `AnchorEdge` values with the `.anchor()` method on
 [`SurfaceInitializer`]:
 
 ```rust
-use helium_wsl::{AnchorEdge, Helium};
+use iridium_wsl::{AnchorEdge, Iridium};
 
-Helium::from_file("bar.slint")
+Iridium::from_file("bar.slint")
     .surface("main")
     .anchor((AnchorEdge::Top,))
     .surface("bar")
@@ -46,6 +46,6 @@ Both `AnchorEdge` and `IntoAnchorEdges` are re-exported at the crate root
 and in the prelude:
 
 ```rust
-use helium_wsl::prelude::*;
+use iridium_wsl::prelude::*;
 // AnchorEdge and IntoAnchorEdges are in scope
 ```

@@ -1,7 +1,7 @@
 # Services
 
-Helium bundles free-function wrappers for common system services in
-`helium_wsl::services`. Each module is self-contained — no global state,
+Iridium bundles free-function wrappers for common system services in
+`iridium_wsl::services`. Each module is self-contained — no global state,
 connections are created on demand.
 
 ## Time
@@ -10,7 +10,7 @@ Always available. Uses `chrono` internally — no IPC, no sockets, just the
 system clock.
 
 ```rust
-use helium_wsl::services::time;
+use iridium_wsl::services::time;
 
 let now = time::now();
 let formatted = time::formatted("%H:%M:%S");
@@ -21,7 +21,7 @@ let formatted = time::formatted("%H:%M:%S");
 Always available. Reads and writes `/sys/class/backlight/<device>/`.
 
 ```rust
-use helium_wsl::services::backlight;
+use iridium_wsl::services::backlight;
 
 let b = backlight::brightness()?;
 backlight::set_brightness(0.8)?;
@@ -36,7 +36,7 @@ Requires `service-audio` feature. Currently stubbed — all functions
 return errors at runtime.
 
 ```rust
-use helium_wsl::services::audio;
+use iridium_wsl::services::audio;
 
 let vol = audio::volume()?;
 audio::set_volume(0.5)?;
@@ -52,7 +52,7 @@ Requires `service-bluetooth` feature (included in `services`). Uses
 BlueZ D-Bus via zbus. Fully implemented.
 
 ```rust
-use helium_wsl::services::bluetooth;
+use iridium_wsl::services::bluetooth;
 
 let state = bluetooth::state()?;
 println!("{} is {}", state.name, if state.enabled { "on" } else { "off" });
@@ -133,7 +133,7 @@ Requires `service-network` feature (included in `services`). Uses
 NetworkManager D-Bus via zbus. Fully implemented.
 
 ```rust
-use helium_wsl::services::network;
+use iridium_wsl::services::network;
 
 let status = network::status()?;
 println!("connected: {}, ssid: {:?}, ip: {:?}",
@@ -214,7 +214,7 @@ Requires `service-power` feature. Currently stubbed — all functions
 return errors at runtime.
 
 ```rust
-use helium_wsl::services::power;
+use iridium_wsl::services::power;
 
 for battery in power::batteries()? {
     println!("{:?}%", battery.percentage);
@@ -228,7 +228,7 @@ Requires `service-powerprofiles` feature. Currently stubbed — all
 functions return errors at runtime.
 
 ```rust
-use helium_wsl::services::powerprofiles;
+use iridium_wsl::services::powerprofiles;
 
 let profile = powerprofiles::active()?;
 powerprofiles::set(powerprofiles::Profile::PowerSaver)?;

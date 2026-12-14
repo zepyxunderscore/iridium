@@ -36,7 +36,7 @@ impl AsFd for FdRef {
 use crate::adapters::{AdapterCtx, AdapterRegistry, ShellEvent};
 use crate::anchor::IntoAnchorEdges;
 use crate::compositors::{Compositor, CompositorEvent};
-use crate::HeliumError;
+use crate::IridiumError;
 
 /// Monitor selection policy for a surface.
 pub enum MonitorPolicy {
@@ -78,13 +78,13 @@ pub struct KeyEvent {
     pub pressed: bool,
 }
 
-/// Helium entry point.
+/// Iridium entry point.
 ///
-/// Use [`Helium::from_file`] to start building a shell.
-pub struct Helium;
+/// Use [`Iridium::from_file`] to start building a shell.
+pub struct Iridium;
 
-impl Helium {
-    /// Start building a Helium shell from a `.slint` file.
+impl Iridium {
+    /// Start building a Iridium shell from a `.slint` file.
     pub fn from_file(path: impl AsRef<Path>) -> ShellInitializer {
         ShellInitializer {
             inner: Shell::from_file(path),
@@ -156,8 +156,8 @@ impl ShellInitializer {
     }
 
     /// Build the shell directly (uses a default "Main" surface).
-    pub fn build(self) -> std::result::Result<ShellInstance, HeliumError> {
-        let shell = self.inner.build().map_err(|e| HeliumError::Shell(e.to_string()))?;
+    pub fn build(self) -> std::result::Result<ShellInstance, IridiumError> {
+        let shell = self.inner.build().map_err(|e| IridiumError::Shell(e.to_string()))?;
         Ok(ShellInstance::new(shell, self.surface_names, self.surface_configs))
     }
 }
@@ -301,7 +301,7 @@ impl SurfaceInitializer {
     }
 
     /// Build the shell and return a runtime handle.
-    pub fn build(mut self) -> std::result::Result<ShellInstance, HeliumError> {
+    pub fn build(mut self) -> std::result::Result<ShellInstance, IridiumError> {
         if self.exclusive_flag {
             let zone = self.height.or(self.width).unwrap_or(0) as i32;
             if zone != 0 {
@@ -322,20 +322,20 @@ impl SurfaceInitializer {
                 margin_left: self.margin.3,
             });
         }
-        let shell = self.inner.build().map_err(|e| HeliumError::Shell(e.to_string()))?;
+        let shell = self.inner.build().map_err(|e| IridiumError::Shell(e.to_string()))?;
         Ok(ShellInstance::new(shell, self.surface_names, self.surface_configs))
     }
 
     /// Build and run the shell event loop (blocks).
-    pub fn run(mut self) -> std::result::Result<(), HeliumError> {
+    pub fn run(mut self) -> std::result::Result<(), IridiumError> {
         if self.exclusive_flag {
             let zone = self.height.or(self.width).unwrap_or(0) as i32;
             if zone != 0 {
                 self.inner = self.inner.exclusive_zone(zone);
             }
         }
-        let mut shell = self.inner.build().map_err(|e| HeliumError::Shell(e.to_string()))?;
-        shell.run().map_err(|e| HeliumError::Shell(e.to_string()))
+        let mut shell = self.inner.build().map_err(|e| IridiumError::Shell(e.to_string()))?;
+        shell.run().map_err(|e| IridiumError::Shell(e.to_string()))
     }
 }
 
@@ -498,7 +498,7 @@ impl PropertyBatch<'_> {
     }
 }
 
-/// A running Helium shell instance.
+/// A running Iridium shell instance.
 pub struct ShellInstance {
     inner: Shell,
     ready_cb: Option<Box<dyn FnOnce(&mut ShellInstance) + 'static>>,
@@ -542,7 +542,7 @@ impl ShellInstance {
     ///
     /// If an `on_ready` callback was registered, it fires just before the
     /// event loop starts.
-    pub fn run(&mut self) -> std::result::Result<(), HeliumError> {
+    pub fn run(&mut self) -> std::result::Result<(), IridiumError> {
         self.register_surface_callbacks();
 
         if let Some(cb) = self.ready_cb.take() {
@@ -555,7 +555,7 @@ impl ShellInstance {
             cb(self);
         }
 
-        self.inner.run().map_err(|e| HeliumError::Shell(e.to_string()))
+        self.inner.run().map_err(|e| IridiumError::Shell(e.to_string()))
     }
 
     fn register_surface_callbacks(&mut self) {
@@ -623,7 +623,7 @@ impl ShellInstance {
         &mut self,
         interval: Duration,
         cb: impl FnMut(&mut TickContext) + 'static,
-    ) -> std::result::Result<(), HeliumError> {
+    ) -> std::result::Result<(), IridiumError> {
         if self.paused {
             return Ok(());
         }
@@ -638,7 +638,7 @@ impl ShellInstance {
                 cb(&mut ctx);
                 layer_shika::calloop::TimeoutAction::ToDuration(interval)
             })
-            .map_err(|e| HeliumError::Shell(e.to_string()))?;
+            .map_err(|e| IridiumError::Shell(e.to_string()))?;
         Ok(())
     }
 
@@ -651,7 +651,7 @@ impl ShellInstance {
         &mut self,
         fd: RawFd,
         cb: impl FnMut(&mut IpcContext) + 'static,
-    ) -> std::result::Result<(), HeliumError> {
+    ) -> std::result::Result<(), IridiumError> {
         let handle = self.inner.event_loop_handle();
         let cb = RefCell::new(cb);
         let fd_ref = FdRef(fd);
@@ -661,7 +661,7 @@ impl ShellInstance {
                 let mut cb = cb.borrow_mut();
                 cb(&mut ctx);
             })
-            .map_err(|e| HeliumError::Shell(e.to_string()))?;
+            .map_err(|e| IridiumError::Shell(e.to_string()))?;
         Ok(())
     }
 
@@ -696,10 +696,10 @@ impl ShellInstance {
         &mut self,
         compositor: Box<dyn Compositor>,
         cb: impl FnMut(CompositorEvent, &mut TickContext) + 'static,
-    ) -> std::result::Result<(), HeliumError> {
+    ) -> std::result::Result<(), IridiumError> {
         let fd = compositor
             .event_fd()
-            .ok_or_else(|| HeliumError::Compositor("compositor does not support event fd".into()))?;
+            .ok_or_else(|| IridiumError::Compositor("compositor does not support event fd".into()))?;
         let compositor = RefCell::new(compositor);
         let cb = RefCell::new(cb);
         let handle = self.inner.event_loop_handle();
@@ -715,7 +715,7 @@ impl ShellInstance {
                     cb(event, &mut tick_ctx);
                 }
             })
-            .map_err(|e| HeliumError::Shell(e.to_string()))?;
+            .map_err(|e| IridiumError::Shell(e.to_string()))?;
         Ok(())
     }
 
@@ -732,7 +732,7 @@ impl ShellInstance {
         mut registry: AdapterRegistry,
         tick_interval: Duration,
         surface: &str,
-    ) -> std::result::Result<(), HeliumError> {
+    ) -> std::result::Result<(), IridiumError> {
         let surface = surface.to_string();
 
         let mut ctx = AdapterCtx::_new();
@@ -758,7 +758,7 @@ impl ShellInstance {
                 }
                 layer_shika::calloop::TimeoutAction::ToDuration(tick_interval)
             })
-            .map_err(|e| HeliumError::Shell(e.to_string()))?;
+            .map_err(|e| IridiumError::Shell(e.to_string()))?;
 
         self.adapter_registry = Some(Rc::into_inner(registry).unwrap().into_inner());
         Ok(())

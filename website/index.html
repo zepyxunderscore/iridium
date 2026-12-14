@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Helium — Wayland shell library</title>
+<title>Iridium — Wayland shell library</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
 <div class="wrapper">
 
 <nav>
-  <div class="logo"><a href="index.html">Helium</a></div>
+  <div class="logo"><a href="index.html">Iridium</a></div>
   <span class="nav-section">Overview</span>
   <a href="index.html" class="page-link active">Getting Started</a>
   <span class="nav-section">Reference</span>
@@ -32,14 +32,14 @@
 <main>
   <div class="content">
   <div class="hero">
-    <h1>Helium</h1>
+    <h1>Iridium</h1>
     <p>A modern Wayland shell library wrapping layer-shika</p>
   </div>
 
   <section>
-    <h2>What is Helium?</h2>
+    <h2>What is Iridium?</h2>
     <p>
-      Helium is a Rust library for building Wayland shell surfaces — bars,
+      Iridium is a Rust library for building Wayland shell surfaces — bars,
       panels, overlays, and widgets — with minimal boilerplate. It wraps
       <code>layer-shika</code> and exposes a fluent builder API, a
       configuration macro, compositor auto-detection, and an adapter system
@@ -51,20 +51,20 @@
     <h2>Features</h2>
     <table>
       <tr><th>Feature</th><th>Description</th></tr>
-      <tr><td>Fluent builder API</td><td><code>Helium::from_file("ui.slint").surface("bar").size(1920, 42).exclusive().build()</code></td></tr>
-      <tr><td><code>helium_config!</code></td><td>Declare typed config structs with defaults in a DSL — generates serde parsing, <code>Default</code>, and a <code>load(path)</code> method</td></tr>
+      <tr><td>Fluent builder API</td><td><code>Iridium::from_file("ui.slint").surface("bar").size(1920, 42).exclusive().build()</code></td></tr>
+      <tr><td><code>iridium_config!</code></td><td>Declare typed config structs with defaults in a DSL — generates serde parsing, <code>Default</code>, and a <code>load(path)</code> method</td></tr>
       <tr><td>Compositor detection</td><td>Auto-detect Hyprland or Niri from environment variables</td></tr>
       <tr><td>Adapter system</td><td>Plug-in adapters (<code>ClockAdapter</code>, <code>WorkspacesAdapter</code>) that set surface properties on tick/event</td></tr>
       <tr><td>System services</td><td>Free-function wrappers for audio, backlight, Bluetooth, network, power, power profiles, and time</td></tr>
-      <tr><td>Macros</td><td><code>helium_struct!</code>, <code>helium_model!</code>, <code>adapters!</code>, <code>helium_config!</code></td></tr>
+      <tr><td>Macros</td><td><code>iridium_struct!</code>, <code>iridium_model!</code>, <code>adapters!</code>, <code>iridium_config!</code></td></tr>
     </table>
   </section>
 
   <section>
     <h2>Quick Start</h2>
-    <p>Add Helium to your <code>Cargo.toml</code>:</p>
+    <p>Add Iridium to your <code>Cargo.toml</code>:</p>
     <pre><code class="language-toml">[dependencies]
-helium-wsl = "0.2.3"</code></pre>
+iridium-wsl = "0.2.3"</code></pre>
 
     <p>Define your UI in a <code>.slint</code> file:</p>
     <pre><code class="language-slint">// my-bar.slint
@@ -81,10 +81,10 @@ export component Bar {
 }</code></pre>
 
     <p>Create the surface in Rust:</p>
-    <pre><code class="language-rust">use helium_wsl::{AnchorEdge, Helium, Layer};
+    <pre><code class="language-rust">use iridium_wsl::{AnchorEdge, Iridium, Layer};
 
 fn main() -> Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
-    let mut shell = Helium::from_file("my-bar.slint")
+    let mut shell = Iridium::from_file("my-bar.slint")
         .surface("main")
         .size(1920, 42)
         .anchor((AnchorEdge::Top, AnchorEdge::Left, AnchorEdge::Right))
@@ -104,7 +104,7 @@ fn main() -> Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
   <section>
     <h2>Ecosystem</h2>
     <p>
-      Helium is built on <code>layer-shika</code>, a Rust binding for the
+      Iridium is built on <code>layer-shika</code>, a Rust binding for the
       <a href="https://layershell-qt.org">Layer Shell</a> protocol
       (<code>zwlr_layer_shell_v1</code>). It uses
       <a href="https://slint.dev">Slint</a> for declarative UI definitions.

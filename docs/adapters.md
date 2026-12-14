@@ -79,7 +79,7 @@ let adapter = WorkspacesAdapter { max: 5 };
 Use the `adapters!` macro for a concise registration:
 
 ```rust
-use helium_wsl::adapters;
+use iridium_wsl::adapters;
 
 let mut registry = AdapterRegistry::new(adapters! {
     "clock" => ClockAdapter { format: "%H:%M".into(), ..Default::default() },
@@ -90,7 +90,7 @@ let mut registry = AdapterRegistry::new(adapters! {
 Or build an `AdapterRegistry` manually:
 
 ```rust
-use helium_wsl::adapters::{AdapterRegistry, ClockAdapter};
+use iridium_wsl::adapters::{AdapterRegistry, ClockAdapter};
 
 let mut registry = AdapterRegistry::new(vec![
     ("clock", Box::new(ClockAdapter::default())),
@@ -103,7 +103,7 @@ The `AdapterRegistry` exposes `init_all`, `tick_all`, `event_all`, and
 ## Writing a custom adapter
 
 ```rust
-use helium_wsl::adapters::{Adapter, AdapterCtx, ShellEvent};
+use iridium_wsl::adapters::{Adapter, AdapterCtx, ShellEvent};
 
 struct WeatherAdapter {
     api_key: String,

@@ -1,10 +1,10 @@
 [package]
-name = "helium-wsl"
+name = "iridium-wsl"
 version = "0.2.3"
 edition = "2024"
 description = "A modern Wayland shell library wrapping layer-shika"
 license = "MIT"
-repository = "https://github.com/xZepyx/helium"
+repository = "https://github.com/xZepyx/iridium"
 readme = "README.md"
 keywords = ["wayland", "shell", "slint", "hyprland", "layer-shell"]
 categories = ["gui", "os::linux-apis"]
@@ -18,14 +18,14 @@ thiserror = "1"
 chrono = "0.4"
 zbus = { version = "4", optional = true }
 inotify = { version = "0.10", optional = true }
-helium-wsl-macros = { path = "./helium-macros", version = "0.2.3" }
+iridium-wsl-macros = { path = "./iridium-macros", version = "0.2.3" }
 tokio = { version = "1", features = ["rt", "rt-multi-thread"] }
 zvariant = "4"
 clap = { version = "4", features = ["derive"], optional = true }
 
 [[bin]]
-name = "helium"
-path = "src/bin/helium-cli.rs"
+name = "iridium"
+path = "src/bin/iridium-cli.rs"
 required-features = ["cli"]
 
 [features]
@@ -48,4 +48,4 @@ service-powerprofiles = ["zbus"]
 cli = ["clap"]
 
 [workspace]
-members = [".", "helium-macros"]
+members = [".", "iridium-macros"]

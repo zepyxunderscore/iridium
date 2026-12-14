@@ -1,16 +1,16 @@
 # Config
 
-Config in Helium uses a proc macro (`helium_config!`) that turns a DSL
+Config in Iridium uses a proc macro (`iridium_config!`) that turns a DSL
 into nested serde-deserializable structs with defaults, a `load` method,
 a `save` method, and a `reload` method.
 
-## The `helium_config!` macro
+## The `iridium_config!` macro
 
 ```rust
-use helium_wsl::helium_config;
+use iridium_wsl::iridium_config;
 
-helium_config! {
-    HeliumConfig {
+iridium_config! {
+    IridiumConfig {
         bar: {
             height: u32 = 42,
             position: String = "top",
@@ -32,11 +32,11 @@ helium_config! {
 
 | Generated type | Fields |
 |----------------|--------|
-| `HeliumConfig` | `bar: HeliumConfigBar` |
-| `HeliumConfigBar` | `height: u32`, `position: String`, `modules: HeliumConfigBarModules` |
-| `HeliumConfigBarModules` | `clock: HeliumConfigBarModulesClock`, `workspaces: HeliumConfigBarModulesWorkspaces` |
-| `HeliumConfigBarModulesClock` | `format: String`, `interval_ms: u64` |
-| `HeliumConfigBarModulesWorkspaces` | `max: u8` |
+| `IridiumConfig` | `bar: IridiumConfigBar` |
+| `IridiumConfigBar` | `height: u32`, `position: String`, `modules: IridiumConfigBarModules` |
+| `IridiumConfigBarModules` | `clock: IridiumConfigBarModulesClock`, `workspaces: IridiumConfigBarModulesWorkspaces` |
+| `IridiumConfigBarModulesClock` | `format: String`, `interval_ms: u64` |
+| `IridiumConfigBarModulesWorkspaces` | `max: u8` |
 
 Each struct derives `Debug`, `Clone`, `serde::Deserialize`, `serde::Serialize`, and `Default`.
 Values after `=` are used as defaults when a field is missing from JSON.
@@ -47,8 +47,8 @@ Struct names are `ParentName` + `PascalCase(field_name)`:
 
 | Parent | Field | Generated type |
 |--------|-------|----------------|
-| `HeliumConfig` | `bar` | `HeliumConfigBar` |
-| `HeliumConfigBar` | `modules` | `HeliumConfigBarModules` |
+| `IridiumConfig` | `bar` | `IridiumConfigBar` |
+| `IridiumConfigBar` | `modules` | `IridiumConfigBarModules` |
 
 ### Optional fields
 
@@ -57,7 +57,7 @@ fields default to `None`, explicit `null` also produces `None`, and a
 present value produces `Some(value)`.
 
 ```rust
-helium_config! {
+iridium_config! {
     Config {
         label: String = "default",
         tooltip: Option<String>,
@@ -71,17 +71,17 @@ helium_config! {
 Every root struct gets a `load` method:
 
 ```rust
-let config = HeliumConfig::load("~/.config/helium/bar.json")?;
+let config = IridiumConfig::load("~/.config/iridium/bar.json")?;
 ```
 
 Behaviour:
 
 - **File exists and is valid JSON** — deserialises and returns it.
-- **File exists but is garbage** — returns a `helium_wsl::config::ConfigError::Parse`
+- **File exists but is garbage** — returns a `iridium_wsl::config::ConfigError::Parse`
   with the serde error message.
 - **File does not exist** — creates parent directories, writes the default
   config as pretty-printed JSON, and returns the default.
-- **File cannot be read** — returns `helium_wsl::config::ConfigError::Io`
+- **File cannot be read** — returns `iridium_wsl::config::ConfigError::Io`
   wrapping the `std::io::Error`.
 
 ## Reloading
@@ -106,9 +106,9 @@ Creates parent directories if they don't exist.
 
 ## Using the config
 
-Access the fields directly — there is no `Helium::from_config()` method:
+Access the fields directly — there is no `Iridium::from_config()` method:
 
 ```rust
-let config = HeliumConfig::load("config.json")?;
+let config = IridiumConfig::load("config.json")?;
 let height = config.bar.height;
 ```

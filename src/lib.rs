@@ -8,7 +8,7 @@ pub mod shell;
 /// Re-export of the underlying `layer-shika` crate.
 ///
 /// Use this escape hatch when you need access to raw Wayland types that
-/// Helium doesn't wrap yet.
+/// Iridium doesn't wrap yet.
 pub mod raw {
     pub use layer_shika::*;
 }
@@ -35,29 +35,29 @@ pub use config::ConfigError;
 pub use anchor::{AnchorEdge, IntoAnchorEdges};
 pub use compositors::{CompositorEvent, WindowDiffusion};
 pub use shell::{
-    Helium, IntoSlintValue, IpcContext, Key, KeyboardMode, KeyEvent, Modifiers, MonitorPolicy,
+    Iridium, IntoSlintValue, IpcContext, Key, KeyboardMode, KeyEvent, Modifiers, MonitorPolicy,
     PropertyBatch, ShellInitializer, ShellInstance, SurfaceInitializer, TickContext,
 };
 
 /// Convenience prelude that re-exports the most common types.
 ///
 /// ```
-/// use helium_wsl::prelude::*;
+/// use iridium_wsl::prelude::*;
 /// ```
 pub mod prelude {
     pub use crate::{
-        AnchorEdge, CompositorEvent, Helium, IntoSlintValue, IpcContext, Key, KeyboardMode,
+        AnchorEdge, CompositorEvent, Iridium, IntoSlintValue, IpcContext, Key, KeyboardMode,
         KeyEvent, Layer, Modifiers, MonitorPolicy, PropertyBatch, ShellInitializer, ShellInstance,
         SurfaceInitializer, TickContext, WindowDiffusion,
     };
 }
 
-// Re-export the proc macros so users can `use helium::helium_*`.
-pub use helium_wsl_macros::{helium_config, helium_model, helium_struct};
+// Re-export the proc macros so users can `use iridium::iridium_*`.
+pub use iridium_wsl_macros::{iridium_config, iridium_model, iridium_struct};
 
-/// Unified error type for Helium.
+/// Unified error type for Iridium.
 #[derive(Debug, thiserror::Error)]
-pub enum HeliumError {
+pub enum IridiumError {
     /// The compositor could not be detected or connected to.
     #[error("compositor error: {0}")]
     Compositor(String),
