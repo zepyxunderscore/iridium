@@ -5,7 +5,7 @@ Discovers and launches installed applications by parsing `.desktop` files.
 ```python
 apps = None
 try:
-    apps = helium.services.ApplicationService.get_default()
+    apps = iridium.services.ApplicationService.get_default()
 except Exception:
     pass
 

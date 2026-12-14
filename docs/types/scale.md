@@ -3,7 +3,7 @@
 A draggable slider for numeric input.
 
 ```python
-from helium.types import Scale
+from iridium.types import Scale
 
 slider = Scale(min=0, max=100, step=1, value=50, orientation="horizontal")
 

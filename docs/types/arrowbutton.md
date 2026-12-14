@@ -3,7 +3,7 @@
 A button containing an Arrow and optional label.
 
 ```python
-from helium.types import Arrow, ArrowButton
+from iridium.types import Arrow, ArrowButton
 
 arrow = Arrow()
 btn = ArrowButton(arrow, label="expand")

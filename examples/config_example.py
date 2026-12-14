@@ -1,7 +1,7 @@
 import os, json
-import helium
+import iridium
 
-config = helium.config
+config = iridium.config
 
 # Define your config structure with plain Python classes.
 # Nesting creates the JSON hierarchy automatically.
@@ -45,10 +45,10 @@ class MyConfig:
         self.bar = BarConfig()
 
 # Convert the class hierarchy to a nested dict and register as defaults
-config.merge_defaults(helium.functions.config_from_class(MyConfig()))
+config.merge_defaults(iridium.functions.config_from_class(MyConfig()))
 
 # Set the config file path (creates on first use, merges defaults on every load)
-CONFIG_PATH = os.path.expanduser("~/.config/helium/config.json")
+CONFIG_PATH = os.path.expanduser("~/.config/iridium/config.json")
 config.set_path(CONFIG_PATH)
 print(f"Config path: {config.path()}")
 print()

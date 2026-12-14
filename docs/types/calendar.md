@@ -3,7 +3,7 @@
 A date picker widget.
 
 ```python
-from helium.types import Calendar
+from iridium.types import Calendar
 
 cal = Calendar()
 cal.select_day(2026, 5, 17)

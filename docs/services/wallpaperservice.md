@@ -5,7 +5,7 @@ Sets the desktop wallpaper. Auto-detects the best backend (swww, hyprctl, swaybg
 ```python
 wp = None
 try:
-    wp = helium.services.WallpaperService.get_default()
+    wp = iridium.services.WallpaperService.get_default()
 except Exception:
     pass
 

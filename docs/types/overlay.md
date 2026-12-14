@@ -3,7 +3,7 @@
 Layers widgets on top of a main child.
 
 ```python
-from helium.types import Overlay, Label
+from iridium.types import Overlay, Label
 
 overlay = Overlay()
 overlay.set_child(main_widget)

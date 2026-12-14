@@ -5,7 +5,7 @@ Connects to the Hyprland event socket for real-time compositor events.
 ```python
 hypr = None
 try:
-    hypr = helium.services.HyprlandService.get_default()
+    hypr = iridium.services.HyprlandService.get_default()
     hypr.start_listening()
 except Exception:
     pass

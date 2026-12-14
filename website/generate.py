@@ -257,7 +257,7 @@ document.querySelectorAll('.nav-link').forEach(function(el) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)} — helium</title>
+<title>{esc(title)} — iridium</title>
 <link rel="stylesheet" href="{css_path}">
 </head>
 <body>
@@ -265,7 +265,7 @@ document.querySelectorAll('.nav-link').forEach(function(el) {
 <nav class="topbar">
 <div class="topbar-left">
 {toggle_btn}
-<a href="{prefix}index.html" class="logo">Helium</a>
+<a href="{prefix}index.html" class="logo">Iridium</a>
 </div>
 <div class="topbar-center">
 <div class="nav-links">
@@ -275,7 +275,7 @@ document.querySelectorAll('.nav-link').forEach(function(el) {
 </div>
 </div>
 <div class="topbar-right">
-<a href="https://github.com/xZepyx/helium" target="_blank" class="gh-icon" title="GitHub">
+<a href="https://github.com/xZepyx/iridium" target="_blank" class="gh-icon" title="GitHub">
 <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
 </a>
 </div>
@@ -288,7 +288,7 @@ document.querySelectorAll('.nav-link').forEach(function(el) {
 </div>
 
 <footer class="footer">
-helium &middot; built with python and gtk4
+iridium &middot; built with python and gtk4
 </footer>
 
 <script>
@@ -403,11 +403,11 @@ def generate_docs_index():
 def generate_landing():
     html = '''
 <div class="hero">
-<h1 class="brand"><span class="hl">Helium</span></h1>
+<h1 class="brand"><span class="hl">Iridium</span></h1>
 <p class="subtitle">Build desktop shell widgets with <span class="hl">Python</span> and <span class="hl">GTK4</span></p>
 <div class="actions">
 <a href="docs.html" class="btn btn-primary">Read the docs</a>
-<a href="https://github.com/xZepyx/helium" class="btn btn-outline">GitHub</a>
+<a href="https://github.com/xZepyx/iridium" class="btn btn-outline">GitHub</a>
 </div>
 
 <h2>What you can build</h2>
@@ -435,10 +435,10 @@ def generate_landing():
 </div>
 
 <h2>Quick start</h2>
-<div class="code-block-wrap"><pre><code>import helium
-from helium.types import Window, Label
+<div class="code-block-wrap"><pre><code>import iridium
+from iridium.types import Window, Label
 
-helium.init()
+iridium.init()
 
 win = Window(
     namespace="hello",
@@ -448,7 +448,7 @@ win = Window(
 win.set_child(Label("hello world"))
 win.show()
 
-helium.run()</code></pre></div>
+iridium.run()</code></pre></div>
 <p style="color:var(--on-surface-dim)">Save as <code>bar.py</code> and run with <code>PYTHONPATH=builddir python3 bar.py</code>.</p>
 
 <h2>Project structure</h2>
@@ -460,7 +460,7 @@ helium.run()</code></pre></div>
 <a href="docs.html">All Services (11)</a>
 </div>
 </div>'''
-    page = make_page("Helium", html, tab="home")
+    page = make_page("Iridium", html, tab="home")
     with open(os.path.join(OUT, "index.html"), "w") as f:
         f.write(page)
     print("  landing → index.html")
@@ -469,7 +469,7 @@ def generate_about():
     html = '''
 <div class="about-profile">
 <img src="assets/pfp.jpg" alt="Profile picture" class="pfp">
-<p class="bio">Hey! I'm the developer of helium. Find more about me on <a href="https://github.com/xZepyx">GitHub</a>.</p>
+<p class="bio">Hey! I'm the developer of iridium. Find more about me on <a href="https://github.com/xZepyx">GitHub</a>.</p>
 </div>
 
 <div class="about-card">

@@ -3,7 +3,7 @@
 A button that stays pressed in until clicked again.
 
 ```python
-from helium.types import ToggleButton
+from iridium.types import ToggleButton
 
 btn = ToggleButton("Toggle", active=True)
 btn.on_toggled(lambda: print(f"active: {btn.get_active()}"))

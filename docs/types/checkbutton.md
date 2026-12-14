@@ -3,7 +3,7 @@
 Checkbox or radio button. Use `set_group()` for radio behavior.
 
 ```python
-from helium.types import CheckButton
+from iridium.types import CheckButton
 
 cb = CheckButton("Enable wifi", active=True)
 cb.on_toggled(lambda: print(f"checked: {cb.get_active()}"))

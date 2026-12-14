@@ -3,7 +3,7 @@
 An animated arrow icon that rotates with CSS transitions.
 
 ```python
-from helium.types import Arrow, ArrowDirection
+from iridium.types import Arrow, ArrowDirection
 
 arrow = Arrow(direction=ArrowDirection.UP, pixel_size=24)
 
@@ -18,7 +18,7 @@ arrow.set_time(200)
 Enum with values: `UP`, `DOWN`, `LEFT`, `RIGHT`
 
 ```python
-from helium.types import ArrowDirection
+from iridium.types import ArrowDirection
 ```
 
 ## Constructor

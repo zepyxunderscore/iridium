@@ -3,7 +3,7 @@
 A numeric entry with up/down arrows.
 
 ```python
-from helium.types import SpinButton
+from iridium.types import SpinButton
 
 spin = SpinButton(min=0, max=100, step=5, value=50)
 

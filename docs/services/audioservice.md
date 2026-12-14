@@ -5,7 +5,7 @@ Volume and mute control via PipeWire or PulseAudio.
 ```python
 audio = None
 try:
-    audio = helium.services.AudioService.get_default()
+    audio = iridium.services.AudioService.get_default()
     audio.start_polling()
 except Exception:
     pass

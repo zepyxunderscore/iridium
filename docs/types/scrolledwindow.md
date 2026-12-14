@@ -3,7 +3,7 @@
 A scrollable viewport for a single child.
 
 ```python
-from helium.types import ScrolledWindow
+from iridium.types import ScrolledWindow
 
 sw = ScrolledWindow()
 sw.set_child(my_tall_box)

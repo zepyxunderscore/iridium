@@ -3,7 +3,7 @@
 An on/off toggle.
 
 ```python
-from helium.types import Switch
+from iridium.types import Switch
 
 sw = Switch(active=True)
 

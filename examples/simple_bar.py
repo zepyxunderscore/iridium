@@ -1,7 +1,7 @@
-import helium
-from helium.types import Panel, Label
+import iridium
+from iridium.types import Panel, Label
 
-helium.init()
+iridium.init()
 
 panel = Panel(
     namespace="hello",
@@ -10,4 +10,4 @@ panel = Panel(
 panel.set_child(Label("hello world"))
 panel.show()
 
-helium.run()
+iridium.run()

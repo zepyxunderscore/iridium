@@ -3,7 +3,7 @@
 Shows one child at a time (like a tab switcher).
 
 ```python
-from helium.types import Stack, Label
+from iridium.types import Stack, Label
 
 stack = Stack()
 stack.add_child(Label("Page 1"), title="first")

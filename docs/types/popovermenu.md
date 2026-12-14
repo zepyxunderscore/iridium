@@ -3,7 +3,7 @@
 A popover that floats above the window when triggered. Can hold one child — use a Box inside for multiple items.
 
 ```python
-from helium.types import PopoverMenu, Button, Box, Label
+from iridium.types import PopoverMenu, Button, Box, Label
 
 menu = PopoverMenu()
 

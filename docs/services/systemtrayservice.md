@@ -5,7 +5,7 @@ DBus system tray (SNI) support.
 ```python
 tray = None
 try:
-    tray = helium.services.SystemTrayService.get_default()
+    tray = iridium.services.SystemTrayService.get_default()
 except Exception:
     pass
 

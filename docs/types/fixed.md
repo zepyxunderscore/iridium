@@ -3,7 +3,7 @@
 Absolute positioning by x/y coordinates.
 
 ```python
-from helium.types import Fixed, Label
+from iridium.types import Fixed, Label
 
 fixed = Fixed()
 fixed.put(Label("at (10, 20)"), 10, 20)

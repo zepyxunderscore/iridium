@@ -3,7 +3,7 @@
 A vertical list of selectable rows.
 
 ```python
-from helium.types import ListBox, ListBoxRow, Label
+from iridium.types import ListBox, ListBoxRow, Label
 
 listbox = ListBox()
 

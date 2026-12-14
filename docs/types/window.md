@@ -3,7 +3,7 @@
 A layer-shell window for bars, dashboards, and overlays.
 
 ```python
-from helium.types import Window
+from iridium.types import Window
 
 win = Window(
     namespace="my_window",

@@ -3,7 +3,7 @@
 Wraps a child and adds mouse event handling.
 
 ```python
-from helium.types import EventBox, Label
+from iridium.types import EventBox, Label
 
 box = EventBox()
 box.set_child(Label("interactive"))

@@ -3,7 +3,7 @@
 A layer-shell window that can be shown/hidden on demand. Good for notification popups.
 
 ```python
-from helium.types import RevealerWindow
+from iridium.types import RevealerWindow
 
 win = RevealerWindow(
     namespace="notif_popup",

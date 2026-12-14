@@ -3,7 +3,7 @@
 A label that displays a Material Symbols icon. Requires the Material Symbols font to be installed.
 
 ```python
-from helium.types import MaterialSymbol
+from iridium.types import MaterialSymbol
 
 icon = MaterialSymbol("home", size=24, fill=False)
 icon.set_label("settings")   # switch icon

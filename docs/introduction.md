@@ -1,20 +1,20 @@
-# Helium
+# Iridium
 
-Helium is a framework for building desktop shell widgets with GTK4 and layer-shell. You can create bars, dashboards, notification popups, control panels — anything that sits on your desktop.
+Iridium is a framework for building desktop shell widgets with GTK4 and layer-shell. You can create bars, dashboards, notification popups, control panels — anything that sits on your desktop.
 
 ## Hello World
 
 > [!IMPORTANT]
-> Defaut config file should be at ~/.config/helium named daemon.py
+> Defaut config file should be at ~/.config/iridium named daemon.py
 > This is the entry point of the config.
 
 The smallest possible bar:
 
 ```python
-import helium
-from helium.types import Window, Label
+import iridium
+from iridium.types import Window, Label
 
-helium.init()
+iridium.init()
 
 win = Window(
     namespace="hello",
@@ -24,7 +24,7 @@ win = Window(
 win.set_child(Label("hello world"))
 win.show()
 
-helium.run()
+iridium.run()
 ```
 
 ---
@@ -38,10 +38,10 @@ Let's build something useful step by step. A bar with a workspace switcher on th
 First we need a window that spans the top of the screen, and a `CenterBox` to split it into three sections:
 
 ```python
-import helium
-from helium.types import Window, CenterBox, Box, Label
+import iridium
+from iridium.types import Window, CenterBox, Box, Label
 
-helium.init()
+iridium.init()
 
 win = Window(
     namespace="my_bar",
@@ -62,7 +62,7 @@ A `Label` with a `Poll` timer that updates every second:
 
 ```python
 import datetime
-from helium.types import Label
+from iridium.types import Label
 
 clock = Label("")
 clock.add_css_class("clock")
@@ -71,7 +71,7 @@ def tick():
     clock.set_label(datetime.datetime.now().strftime("%H:%M"))
     return True
 
-helium.functions.Poll(1000, tick)
+iridium.functions.Poll(1000, tick)
 tick()
 ```
 
@@ -83,8 +83,8 @@ A simple workspace switcher that reads from Hyprland. We make a `Box` and fill i
 
 ```python
 import json
-from helium.types import Box, Button
-from helium.compositor.hyprland import (
+from iridium.types import Box, Button
+from iridium.compositor.hyprland import (
     hyprland_dispatch,
     get_workspaces,
     get_active_workspace,
@@ -114,7 +114,7 @@ def update_workspaces():
         pass
     return True
 
-helium.functions.Poll(500, update_workspaces)
+iridium.functions.Poll(500, update_workspaces)
 update_workspaces()
 ```
 
@@ -125,15 +125,15 @@ We poll every 500ms so the buttons update quickly when you switch workspaces. Ea
 ```python
 import datetime
 import json
-import helium
-from helium.types import Window, CenterBox, Box, Label, Button
-from helium.compositor.hyprland import (
+import iridium
+from iridium.types import Window, CenterBox, Box, Label, Button
+from iridium.compositor.hyprland import (
     hyprland_dispatch,
     get_workspaces,
     get_active_workspace,
 )
 
-helium.init()
+iridium.init()
 
 # --- Workspaces ---
 
@@ -160,7 +160,7 @@ def update_workspaces():
         pass
     return True
 
-helium.functions.Poll(500, update_workspaces)
+iridium.functions.Poll(500, update_workspaces)
 update_workspaces()
 
 # --- Clock ---
@@ -172,7 +172,7 @@ def tick():
     clock.set_label(datetime.datetime.now().strftime("%H:%M"))
     return True
 
-helium.functions.Poll(1000, tick)
+iridium.functions.Poll(1000, tick)
 tick()
 
 # --- Right section ---
@@ -198,7 +198,7 @@ layout.set_end(right_box)
 win.set_child(layout)
 win.show()
 
-helium.run()
+iridium.run()
 ```
 
 That's a working bar. You can style it with CSS, add more sections, wire up audio or network services, and build from there.

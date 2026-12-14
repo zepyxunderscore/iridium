@@ -5,7 +5,7 @@ WiFi and network status via `nmcli`.
 ```python
 net = None
 try:
-    net = helium.services.NetworkService.get_default()
+    net = iridium.services.NetworkService.get_default()
 except Exception:
     pass
 

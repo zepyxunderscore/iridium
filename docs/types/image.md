@@ -3,7 +3,7 @@
 A static image loaded from a file or icon theme. Use the factory methods — no direct constructor.
 
 ```python
-from helium.types import Image
+from iridium.types import Image
 
 img = Image.from_icon("document-open-symbolic")
 img = Image.from_file("/path/to/image.png")

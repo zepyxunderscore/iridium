@@ -3,7 +3,7 @@
 A themed icon with configurable size.
 
 ```python
-from helium.types import Icon
+from iridium.types import Icon
 
 icon = Icon(pixel_size=24)
 icon.set_icon_name("network-wireless-symbolic")

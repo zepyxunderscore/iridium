@@ -5,7 +5,7 @@ Power profile switching via `powerprofilesctl`.
 ```python
 power = None
 try:
-    power = helium.services.PowerProfilesService.get_default()
+    power = iridium.services.PowerProfilesService.get_default()
 except Exception:
     pass
 

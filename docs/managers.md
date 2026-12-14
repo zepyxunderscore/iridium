@@ -7,7 +7,7 @@ Managers are global registries that keep track of windows, loaded CSS, and icon 
 Keeps a registry of all windows by their namespace. Lets you look up and manage windows from anywhere in your code.
 
 ```python
-from helium.managers import WindowManager
+from iridium.managers import WindowManager
 
 wm = WindowManager.get_default()
 
@@ -31,7 +31,7 @@ Windows are automatically registered when created and unregistered when destroye
 Manages additional icon search paths. If you have custom icons in a directory, add them here.
 
 ```python
-from helium.managers import IconManager
+from iridium.managers import IconManager
 
 im = IconManager.get_default()
 im.add_icons("/home/user/.local/share/icons")
@@ -52,7 +52,7 @@ paths = im.get_added_icons()
 Controls which CSS stylesheets are loaded. All methods are static.
 
 ```python
-from helium.managers import CssManager
+from iridium.managers import CssManager
 
 CssManager.load("path/to/style.css")
 CssManager.load_string("* { color: white; }", priority="application")

@@ -3,7 +3,7 @@
 Displays an image file. Meant for larger images and photos (not small icons).
 
 ```python
-from helium.types import Picture
+from iridium.types import Picture
 
 pic = Picture("path/to/image.jpg")
 pic.set_filename("path/to/other.jpg")

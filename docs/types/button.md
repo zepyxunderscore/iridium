@@ -3,7 +3,7 @@
 A clickable button with a label.
 
 ```python
-from helium.types import Button
+from iridium.types import Button
 
 btn = Button("Click Me")
 btn.on_click(lambda: print("clicked!"))

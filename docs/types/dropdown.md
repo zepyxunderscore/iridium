@@ -3,7 +3,7 @@
 A dropdown/combobox selector.
 
 ```python
-from helium.types import DropDown
+from iridium.types import DropDown
 
 dd = DropDown(items=["A", "B", "C"], selected=0)
 

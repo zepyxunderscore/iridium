@@ -3,7 +3,7 @@
 Three-slot layout with start, center, and end positions. Perfect for bars.
 
 ```python
-from helium.types import CenterBox, Label
+from iridium.types import CenterBox, Label
 
 layout = CenterBox()
 layout.set_start(Label("left"))

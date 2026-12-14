@@ -5,7 +5,7 @@ Desktop notifications via DBus (org.freedesktop.Notifications).
 ```python
 notifications = None
 try:
-    notifications = helium.services.NotificationService.get_default()
+    notifications = iridium.services.NotificationService.get_default()
 except Exception:
     pass
 

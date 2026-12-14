@@ -3,7 +3,7 @@
 A text label. Supports Pango markup and various display options.
 
 ```python
-from helium.types import Label
+from iridium.types import Label
 
 label = Label("hello world")
 label.set_label("new text")

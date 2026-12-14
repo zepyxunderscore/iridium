@@ -1,6 +1,6 @@
 # Config
 
-Helium ships with a JSON-based config system. You define your config structure using plain Python classes — the nesting creates the JSON hierarchy automatically.
+Iridium ships with a JSON-based config system. You define your config structure using plain Python classes — the nesting creates the JSON hierarchy automatically.
 
 ## Defining your config
 
@@ -37,10 +37,10 @@ class MyConfig:
 
 ## Registering defaults
 
-Use `merge_defaults()` with `helium.functions.config_from_class()` which recursively converts your class instance to a nested dict:
+Use `merge_defaults()` with `iridium.functions.config_from_class()` which recursively converts your class instance to a nested dict:
 
 ```python
-config.merge_defaults(helium.functions.config_from_class(MyConfig()))
+config.merge_defaults(iridium.functions.config_from_class(MyConfig()))
 ```
 
 This sets your class structure as the config schema. Missing keys in the JSON file will be auto-filled with these defaults on every load.
@@ -51,7 +51,7 @@ Set the path to your config file:
 
 ```python
 import os
-config.set_path(os.path.expanduser("~/.config/helium/config.json"))
+config.set_path(os.path.expanduser("~/.config/iridium/config.json"))
 ```
 
 If the file doesn't exist it's created with your defaults. If it exists but is missing keys, the missing defaults are merged in and the file is rewritten automatically.
@@ -132,23 +132,23 @@ data = config.data
 
 ## Accessing config from other files
 
-`helium.config` is a singleton — register defaults and set the path once (typically in your main file), then `import helium` from anywhere else to read or write:
+`iridium.config` is a singleton — register defaults and set the path once (typically in your main file), then `import iridium` from anywhere else to read or write:
 
 ```python
 # bar.py — your bar module
-import helium
+import iridium
 
 class BarWidget:
     def __init__(self):
-        self.height = helium.config.get("bar.height")
-        self.position = helium.config.get("bar.position")
+        self.height = iridium.config.get("bar.height")
+        self.position = iridium.config.get("bar.position")
 ```
 
-The config path and defaults only need to be set once. All subsequent imports of `helium.config` share the same state.
+The config path and defaults only need to be set once. All subsequent imports of `iridium.config` share the same state.
 
 ```python
 # main.py — entry point
-import helium
+import iridium
 from bar import BarWidget
 
 class BarConfig:
@@ -160,8 +160,8 @@ class MyConfig:
     def __init__(self):
         self.bar = BarConfig()
 
-helium.config.merge_defaults(helium.functions.config_from_class(MyConfig()))
-helium.config.set_path("~/.config/helium/config.json")
+iridium.config.merge_defaults(iridium.functions.config_from_class(MyConfig()))
+iridium.config.set_path("~/.config/iridium/config.json")
 
 bar = BarWidget()
 ```
@@ -170,7 +170,7 @@ bar = BarWidget()
 
 ```python
 import os, json
-import helium
+import iridium
 
 class BarConfig:
     def __init__(self):
@@ -182,10 +182,10 @@ class MyConfig:
         self.bar = BarConfig()
         self.theme = "dark"
 
-config = helium.config
-config.merge_defaults(helium.functions.config_from_class(MyConfig()))
+config = iridium.config
+config.merge_defaults(iridium.functions.config_from_class(MyConfig()))
 
-config.set_path(os.path.expanduser("~/.config/helium/config.json"))
+config.set_path(os.path.expanduser("~/.config/iridium/config.json"))
 
 config.set("bar.height", 40)
 print(config.get("bar.height"))

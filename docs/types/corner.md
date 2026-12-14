@@ -3,7 +3,7 @@
 Draws a rounded corner shape using Cairo. Useful for giving windows rounded corners.
 
 ```python
-from helium.types import Corner
+from iridium.types import Corner
 
 corner = Corner(
     size=20,

@@ -3,7 +3,7 @@
 A standard GTK window (not a layer-shell window).
 
 ```python
-from helium.types import RegularWindow
+from iridium.types import RegularWindow
 
 win = RegularWindow("my_app", title="My Application")
 win.set_default_size(800, 600)

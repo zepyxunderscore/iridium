@@ -1,5 +1,5 @@
 project(
-    'helium',
+    'iridium',
     'cpp',
     version: '0.1.0',
     default_options: ['cpp_std=c++20']
@@ -14,7 +14,7 @@ layer_shell = dependency('gtk4-layer-shell-0')
 nlohmann_json = dependency('nlohmann_json', required: false)
 
 executable(
-    'helium_test',
+    'iridium_test',
 
     'src/main.cpp',
 
@@ -27,7 +27,7 @@ executable(
 python = import('python').find_installation()
 
 python.extension_module(
-    'helium',
+    'iridium',
 
     'src/python/module.cpp',
 

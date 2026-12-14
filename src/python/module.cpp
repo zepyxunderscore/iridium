@@ -121,9 +121,9 @@ import os, sys
 os.execl(sys.executable, sys.executable, *sys.argv)
 )");
     } catch (py::error_already_set& e) {
-        g_printerr("[Helium] Reload error: %s\n", e.what());
+        g_printerr("[Iridium] Reload error: %s\n", e.what());
     } catch (std::exception& e) {
-        g_printerr("[Helium] Reload error: %s\n", e.what());
+        g_printerr("[Iridium] Reload error: %s\n", e.what());
     }
 }
 
@@ -194,13 +194,13 @@ static json py_to_json(const py::handle& obj) {
     return nullptr;
 }
 
-PYBIND11_MODULE(helium, m) {
-    m.doc() = "Helium shell framework - ported from Ignis to C++";
+PYBIND11_MODULE(iridium, m) {
+    m.doc() = "Iridium shell framework - ported from Ignis to C++";
 
     m.def("init", []() {
         gtk_init();
 
-        const char* dd = g_getenv("HELIUM_DAEMON_DIR");
+        const char* dd = g_getenv("IRIDIUM_DAEMON_DIR");
         if (dd) {
             auto& mons = py_monitors();
             watch_py_dir(dd, mons);
@@ -306,8 +306,8 @@ os.execl(sys.executable, sys.executable, *sys.argv)
         return std::vector<int>{geom.x, geom.y, geom.width, geom.height};
     }, py::arg("monitor"));
 
-    // helium.functions submodule
-    py::module_ f = m.def_submodule("functions", "Helium functional utilities");
+    // iridium.functions submodule
+    py::module_ f = m.def_submodule("functions", "Iridium functional utilities");
     f.def("Poll", &create_poll, py::arg("ms"), py::arg("callback"));
     f.def("Timeout", [](uint32_t ms, std::function<void()> callback) {
         return create_timeout(ms, callback);
@@ -322,8 +322,8 @@ os.execl(sys.executable, sys.executable, *sys.argv)
     }, py::arg("obj"),
     "Convert a class instance to a nested dict for config.merge_defaults()");
 
-    // helium.types submodule
-    py::module_ t = m.def_submodule("types", "Helium widget types");
+    // iridium.types submodule
+    py::module_ t = m.def_submodule("types", "Iridium widget types");
 
     // compositor stuff
     py::module_ comp = m.def_submodule("compositor", "Compositor specific APIs");
@@ -872,8 +872,8 @@ os.execl(sys.executable, sys.executable, *sys.argv)
         .def("popup", &PopoverMenu::popup)
         .def("popdown", &PopoverMenu::popdown);
 
-    // helium.managers submodule
-    py::module_ mgr = m.def_submodule("managers", "Helium managers");
+    // iridium.managers submodule
+    py::module_ mgr = m.def_submodule("managers", "Iridium managers");
 
     // WindowManager
     py::class_<WindowManager>(mgr, "WindowManager")
@@ -898,8 +898,8 @@ os.execl(sys.executable, sys.executable, *sys.argv)
         .def_static("reload", &CSS_MANAGER::reload)
         .def_static("reset", &CSS_MANAGER::reset);
 
-    // helium.services submodule
-    py::module_ svc = m.def_submodule("services", "Helium services");
+    // iridium.services submodule
+    py::module_ svc = m.def_submodule("services", "Iridium services");
 
     // HyprlandService
     py::class_<HyprlandService> hypr_svc(svc, "HyprlandService");

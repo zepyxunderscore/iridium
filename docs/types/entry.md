@@ -3,7 +3,7 @@
 A single-line text input.
 
 ```python
-from helium.types import Entry
+from iridium.types import Entry
 
 entry = Entry()
 entry.set_text("default text")

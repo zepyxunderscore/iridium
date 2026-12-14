@@ -5,7 +5,7 @@ Bluetooth device management via `bluetoothctl`.
 ```python
 bt = None
 try:
-    bt = helium.services.BluetoothService.get_default()
+    bt = iridium.services.BluetoothService.get_default()
 except Exception:
     pass
 

@@ -2,14 +2,14 @@
 
 Functions for communicating with the Hyprland compositor via its Unix socket IPC. These send commands and return raw JSON responses.
 
-All functions live under `helium.compositor.hyprland`.
+All functions live under `iridium.compositor.hyprland`.
 
 ## hyprland_dispatch
 
 Sends an arbitrary Hyprland dispatch command.
 
 ```python
-from helium.compositor.hyprland import hyprland_dispatch
+from iridium.compositor.hyprland import hyprland_dispatch
 
 hyprland_dispatch("dispatch workspace 3")
 hyprland_dispatch("dispatch exec firefox")
@@ -28,7 +28,7 @@ Returns a JSON string listing all workspaces.
 
 ```python
 import json
-from helium.compositor.hyprland import get_workspaces
+from iridium.compositor.hyprland import get_workspaces
 
 data = json.loads(get_workspaces())
 for ws in data:

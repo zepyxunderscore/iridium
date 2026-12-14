@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate simple placeholder images for Helium services using Pillow."""
+"""Generate simple placeholder images for Iridium services using Pillow."""
 import os
 from PIL import Image, ImageDraw, ImageFont
 

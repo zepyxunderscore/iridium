@@ -1,5 +1,5 @@
 [project]
-name = "helium-web"
+name = "iridium-web"
 version = "0.0.1"
 
 [build.variants.release]

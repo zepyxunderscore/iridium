@@ -74,7 +74,7 @@ public:
 
         GdkDisplay* display = gdk_display_get_default();
         if (!display) {
-            g_warning("CSS_MANAGER: Cannot load CSS. GDK Display is null. Did you call helium.init()?");
+            g_warning("CSS_MANAGER: Cannot load CSS. GDK Display is null. Did you call iridium.init()?");
             return;
         }
 
@@ -98,7 +98,7 @@ public:
         entries[p] = entry;
         g_object_unref(file);
 
-        std::cout << "[Helium] CSS Loaded: " << info.path << std::endl;
+        std::cout << "[Iridium] CSS Loaded: " << info.path << std::endl;
     }
 
     static void remove(const std::string& identifier) {
@@ -117,7 +117,7 @@ public:
             }
             g_object_unref(it->second.provider);
             entries.erase(it);
-            std::cout << "[Helium] CSS Removed: " << identifier << std::endl;
+            std::cout << "[Iridium] CSS Removed: " << identifier << std::endl;
         }
     }
 
@@ -127,7 +127,7 @@ public:
             if (!pair.second.monitor) continue;
             gtk_css_provider_load_from_path(pair.second.provider, pair.first.c_str());
         }
-        std::cout << "[Helium] CSS Reloaded all files" << std::endl;
+        std::cout << "[Iridium] CSS Reloaded all files" << std::endl;
     }
 
     static void reset() {
@@ -146,7 +146,7 @@ public:
             g_object_unref(pair.second.provider);
         }
         entries.clear();
-        std::cout << "[Helium] CSS Reset all styles" << std::endl;
+        std::cout << "[Iridium] CSS Reset all styles" << std::endl;
     }
 
 private:
@@ -157,7 +157,7 @@ private:
             auto& entries = get_entries();
 
             if (entries.count(path)) {
-                std::cout << "[Helium] CSS Hot-Reloading: " << path << std::endl;
+                std::cout << "[Iridium] CSS Hot-Reloading: " << path << std::endl;
                 gtk_css_provider_load_from_path(entries[path].provider, path);
             }
         }

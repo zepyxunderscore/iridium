@@ -3,7 +3,7 @@
 A horizontal or vertical line.
 
 ```python
-from helium.types import Separator
+from iridium.types import Separator
 
 sep = Separator(orientation="vertical")  # or "horizontal"
 ```

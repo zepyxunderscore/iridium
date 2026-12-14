@@ -3,7 +3,7 @@
 Shows and hides its child with an animation.
 
 ```python
-from helium.types import Revealer, Label
+from iridium.types import Revealer, Label
 
 rev = Revealer()
 rev.set_child(Label("hidden content"))

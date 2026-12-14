@@ -5,7 +5,7 @@ Screen brightness control via sysfs.
 ```python
 backlight = None
 try:
-    backlight = helium.services.BacklightService.get_default()
+    backlight = iridium.services.BacklightService.get_default()
 except Exception:
     pass
 

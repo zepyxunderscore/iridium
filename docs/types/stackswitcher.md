@@ -3,7 +3,7 @@
 A bar of buttons that control a Stack's visible page.
 
 ```python
-from helium.types import StackSwitcher
+from iridium.types import StackSwitcher
 
 switcher = StackSwitcher()
 switcher.set_stack(my_stack)

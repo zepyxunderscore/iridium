@@ -3,7 +3,7 @@
 A window title bar with title, subtitle, and widget slots.
 
 ```python
-from helium.types import HeaderBar, Button
+from iridium.types import HeaderBar, Button
 
 bar = HeaderBar()
 bar.set_title("My App")

@@ -3,7 +3,7 @@
 A convenience layer-shell panel with sensible defaults.
 
 ```python
-from helium.types import Panel
+from iridium.types import Panel
 
 panel = Panel(
     namespace="my_panel",

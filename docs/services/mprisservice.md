@@ -5,7 +5,7 @@ Media player control via `playerctl`. Get what's playing and control playback.
 ```python
 mpris = None
 try:
-    mpris = helium.services.MprisService.get_default()
+    mpris = iridium.services.MprisService.get_default()
     mpris.start_polling()
 except Exception:
     pass

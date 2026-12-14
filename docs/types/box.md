@@ -3,7 +3,7 @@
 Arranges children in a row or column.
 
 ```python
-from helium.types import Box, Label
+from iridium.types import Box, Label
 
 box = Box(orientation="horizontal", spacing=10)
 box.add(Label("one"))

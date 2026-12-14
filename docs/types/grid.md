@@ -3,7 +3,7 @@
 A table-like layout where children are placed by coordinates.
 
 ```python
-from helium.types import Grid, Label
+from iridium.types import Grid, Label
 
 grid = Grid()
 grid.attach(Label("Name"), column=0, row=0)

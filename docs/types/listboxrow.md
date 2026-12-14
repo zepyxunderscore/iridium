@@ -3,7 +3,7 @@
 An individual row in a ListBox.
 
 ```python
-from helium.types import ListBoxRow, Label
+from iridium.types import ListBoxRow, Label
 
 row = ListBoxRow()
 row.set_child(Label("Row content"))

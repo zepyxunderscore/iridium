@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Download GTK4 widget screenshots for Helium type pages."""
+"""Download GTK4 widget screenshots for Iridium type pages."""
 import os, sys, urllib.request, time
 
 BASE = "https://docs.gtk.org/gtk4"
 
-# Maps helium type filenames (without .md) -> GTK4 image filenames
+# Maps iridium type filenames (without .md) -> GTK4 image filenames
 TYPE_IMAGES = {
     "arrow": None,  # not a GTK4 widget
     "arrowbutton": "menu-button.png",
